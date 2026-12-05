@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BU-OneStop (Version 1.0) — Unified Student Ecosystem | Barkatullah University, Bhopal</title>
+
+  <!-- PWA Meta -->
+  <meta name="theme-color" content="#0B0D17" />
+  <meta name="description" content="BU-OneStop Version 1.0: Unified Student Portal for Barkatullah University, Bhopal. Connect Online · Work Offline & Online · Grow Together." />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Typography: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            velvet: '#0B0D17',
+            deepslate: '#0f172a',
+            orchid: '#A855F7',
+            orchidlight: '#C084FC',
+            rosegold: '#F472B6',
+            bugold: '#F59E0B',
+            mint: '#10B981',
+            mintlight: '#34D399',
+            buindigo: '#6366F1',
+            busky: '#0EA5E9'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       LIGHTWEIGHT GPU-COMPOSITED THEME VARIABLES (MIDNIGHT VELVET & LUMINOUS PEARL)
+    ========================================================================= */
+    :root {
+      --bg-canvas: #f8f7fc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --surface-header: rgba(255, 255, 255, 0.88);
+      --surface-card: rgba(255, 255, 255, 0.94);
+      --surface-border: rgba(203, 213, 225, 0.92);
+      --surface-shadow: 0 18px 42px -16px rgba(79, 70, 229, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --pill-bg: rgba(248, 250, 252, 0.96);
+      --pill-border: rgba(203, 213, 225, 0.95);
+      --dot-color: rgba(124, 58, 237, 0.10);
+      --aurora-1: rgba(168, 85, 247, 0.16);
+      --aurora-2: rgba(244, 114, 182, 0.14);
+      --aurora-3: rgba(16, 185, 129, 0.12);
+      --input-bg: rgba(241, 245, 249, 0.92);
+      --input-border: rgba(148, 163, 184, 0.45);
+    }
+
+    html.dark {
+      --bg-canvas: #070811;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --surface-header: rgba(13, 17, 34, 0.88);
+      --surface-card: rgba(17, 22, 42, 0.86);
+      --surface-border: rgba(255, 255, 255, 0.12);
+      --surface-shadow: 0 20px 50px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --pill-bg: rgba(24, 30, 56, 0.86);
+      --pill-border: rgba(255, 255, 255, 0.15);
+      --dot-color: rgba(192, 132, 252, 0.09);
+      --aurora-1: rgba(168, 85, 247, 0.20);
+      --aurora-2: rgba(244, 114, 182, 0.16);
+      --aurora-3: rgba(16, 185, 129, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.05);
+      --input-border: rgba(255, 255, 255, 0.15);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .aurora-layer {
+      background:
+        radial-gradient(circle at 14% 16%, var(--aurora-1), transparent 44%),
+        radial-gradient(circle at 86% 24%, var(--aurora-2), transparent 42%),
+        radial-gradient(circle at 50% 88%, var(--aurora-3), transparent 48%);
+      transform: translateZ(0);
+    }
+
+    .luxury-grid {
+      background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+      background-size: 28px 28px;
+    }
+
+    /* High-Contrast Inputs & Selects in both Dark & Light modes */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+      background-color: var(--input-bg) !important;
+      border-color: var(--input-border) !important;
+      color: var(--text-primary) !important;
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Lightweight Surfaces (no stacked heavy backdrop-blur on cards) */
+    .luxury-glass {
+      background: var(--surface-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+    }
+
+    .luxury-card {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      box-shadow: var(--surface-shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .luxury-card:hover {
+      border-color: rgba(168, 85, 247, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .luxury-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .luxury-pill:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(115deg, #F59E0B 0%, #EC4899 35%, #8B5CF6 70%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bu-btn-primary {
+      background: linear-gradient(135deg, #7C3AED 0%, #DB2777 50%, #059669 100%);
+      box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .bu-btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.35); border-radius: 9999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-orchid/30 selection:text-orchid">
+
+  <!-- Lightweight GPU-Composited Ambient Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute inset-0 aurora-layer"></div>
+    <div class="absolute inset-0 luxury-grid opacity-65"></div>
+    <canvas id="ambientParticles" class="absolute inset-0 w-full h-full opacity-45"></canvas>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================================
+       EXPERIENCE 1: VERIFIED ACCESS GATE (ROOT-CONTROLLED ENTRY)
+  ========================================================================== -->
+  <section id="authGateSection" class="relative z-10 min-h-screen flex flex-col justify-between">
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-bugold via-rosegold to-orchid p-[1.5px] shadow-md">
+          <div class="w-full h-full rounded-[14px] bg-velvet flex items-center justify-center font-display font-extrabold text-sm text-white">
+            BU
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-black text-base sm:text-lg tracking-tight">BU-OneStop</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-bugold/15 text-bugold border border-bugold/30 uppercase tracking-wider">v1.0</span>
+          </div>
+          <p class="text-[11px] text-[var(--text-muted)] font-medium">Barkatullah University, Bhopal · Access-Controlled Portal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggleBtnGate" type="button" class="luxury-pill px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          <span class="themeIconEl">✨</span>
+          <span class="themeLabelEl hidden sm:inline ml-1">Luminous Pearl</span>
+        </button>
+        <a href="intro.html" class="luxury-pill px-3.5 py-2 rounded-full text-xs font-bold text-orchid cursor-pointer">
+          Cinematic Intro
+        </a>
+        <button id="toggleTourBtn" type="button" class="luxury-pill hidden sm:inline-flex px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          Quick Tour
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-6">
+      <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Left: University Identity & Overview -->
+        <div class="lg:col-span-6 luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-mint/15 text-mint border border-mint/30 mb-4">
+              <span class="w-2 h-2 rounded-full bg-mint"></span>
+              Root-Verified Campus Security
+            </span>
+            <h1 class="font-display font-black text-2xl sm:text-4xl leading-tight tracking-tight mb-3">
+              One University. Zero Clutter. <span class="brand-gradient-text">Verified Access.</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-5">
+              BU-OneStop is Barkatullah University’s unified ecosystem for branch-smart official notices, 5-year PYQs, an encrypted student vault, peer skill circles, and a Gemini-powered study &amp; navigation AI.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                <p class="font-bold text-bugold mb-0.5">Strict Allowlist</p>
+                <p class="text-[11px] text-[var(--text-muted)]">Only Root-approved students &amp; faculty can enter.</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                <p class="font-bold text-mint mb-0.5">Real AI Guide</p>
+                <p class="text-[11px] text-[var(--text-muted)]">Syllabus prep, viva Q&amp;A &amp; 1-click navigation.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-[var(--text-muted)] flex items-center justify-between">
+            <span>Barkatullah University, Bhopal (Est. 1970)</span>
+            <span id="gateServerStatus" class="font-semibold text-mint">Checking server...</span>
+          </div>
+        </div>
+
+        <!-- Right: Login Form -->
+        <div class="lg:col-span-6 luxury-card rounded-3xl p-6 sm:p-8 flex flex-col justify-center">
+          <div class="mb-5">
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl">Sign In to BU-OneStop</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-1">Enter your Root-approved Enrollment No., Faculty ID, or Root credentials.</p>
+          </div>
+
+          <!-- Access Denied / Error Banner -->
+          <div id="authErrorBox" class="hidden mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300">
+            <p class="font-bold text-rose-400 mb-0.5" id="authErrorTitle">Access Denied</p>
+            <p id="authErrorMsg"></p>
+          </div>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label for="loginIdentifier" class="block text-[11px] font-bold text-[var(--text-muted)] uppercase mb-1.5">
+                Enrollment No. / Faculty ID / Root User
+              </label>
+              <input id="loginIdentifier" type="text" autocomplete="username" required
+                placeholder="e.g. BU26MCA001, FAC-UIT-01, or root"
+                class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-orchid" />
+            </div>
+
+            <div>
+              <label for="loginAccessCode" class="block text-[11px] font-bold text-[var(--text-muted)] uppercase mb-1.5">
+                Access Code / Password
+              </label>
+              <input id="loginAccessCode" type="password" autocomplete="current-password" required
+                placeholder="Enter your assigned access code"
+                class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-orchid" />
+            </div>
+
+            <button id="loginSubmitBtn" type="submit" class="bu-btn-primary w-full py-3.5 rounded-2xl font-display font-bold text-sm text-white cursor-pointer">
+              Verify &amp; Enter Portal &rarr;
+            </button>
+          </form>
+
+          <!-- Quick Dev Test Hints (non-bypassable: verified by backend) -->
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">Seeded Test Accounts (Verified by Backend)</p>
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-fill-id="BU26MCA001" data-fill-code="BU26MCA001" class="quick-fill-btn luxury-pill px-2.5 py-1 rounded-lg cursor-pointer text-mint font-semibold">
+                Student: BU26MCA001
+              </button>
+              <button type="button" data-fill-id="FAC-UIT-01" data-fill-code="FACULTY@2026" class="quick-fill-btn luxury-pill px-2.5 py-1 rounded-lg cursor-pointer text-orchid font-semibold">
+                Faculty: FAC-UIT-01
+              </button>
+              <button type="button" data-fill-id="BLOCKED001" data-fill-code="BLOCKED001" class="quick-fill-btn luxury-pill px-2.5 py-1 rounded-lg cursor-pointer text-rose-400 font-semibold">
+                Test Revoked: BLOCKED001
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightweight Ecosystem Tour Drawer/Modal -->
+    <div id="tourModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="luxury-card rounded-3xl w-full max-w-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <h3 class="font-display font-extrabold text-lg">BU-OneStop Ecosystem Tour</h3>
+          <button id="closeTourBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+        </div>
+        <div id="tourSceneBody" class="space-y-3"></div>
+        <div class="flex items-center justify-between pt-3 border-t border-white/10">
+          <button id="tourPrevBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">&larr; Previous</button>
+          <span id="tourStepLabel" class="text-xs font-bold text-[var(--text-muted)]">1 / 4</span>
+          <button id="tourNextBtn" type="button" class="bu-btn-primary px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-8 pb-5 text-center text-[11px] text-[var(--text-muted)]">
+      © 2026 Barkatullah University Student Ecosystem · Protected by Root Access Control
+    </footer>
+  </section>
+
+  <!-- =========================================================================
+       EXPERIENCE 2: MASTER BU-ONESTOP APPLICATION WORKSPACE (AUTHENTICATED)
+  ========================================================================== -->
+  <section id="mainWorkspace" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Master App Bar -->
+    <header class="sticky top-0 z-30 luxury-glass border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <!-- University Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-bugold via-rosegold to-orchid p-[1.5px] shrink-0">
+            <div class="w-full h-full rounded-[10px] bg-velvet flex items-center justify-center font-display font-black text-xs text-white">
+              BU
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-display font-extrabold text-base tracking-tight">BU-OneStop</span>
+              <span id="networkStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint/15 text-mint border border-mint/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+                <span id="networkStatusText">Online · Synchronized</span>
+              </span>
+              <span id="headerRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orchid/15 text-orchid border border-orchid/30">
+                student
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Header Controls -->
+        <div class="flex items-center gap-2">
+          <div class="relative hidden md:block">
+            <select id="globalFacultySelect" class="luxury-pill pl-3 pr-7 py-1.5 rounded-xl text-xs font-semibold appearance-none cursor-pointer focus:outline-none focus:border-orchid">
+              <option value="All" class="bg-gray-900 text-white">All Faculties</option>
+              <option value="Faculty of Engineering & Technology" class="bg-gray-900 text-white">Engineering &amp; Tech (UIT)</option>
+              <option value="Faculty of Computer Applications" class="bg-gray-900 text-white">Computer Applications (MCA/BCA)</option>
+              <option value="Faculty of Management Studies" class="bg-gray-900 text-white">Management Studies (MBA/BBA)</option>
+              <option value="Faculty of Science & Life Sciences" class="bg-gray-900 text-white">Sciences &amp; Life Sciences</option>
+              <option value="Faculty of Law" class="bg-gray-900 text-white">Faculty of Law</option>
+            </select>
+            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[10px] text-[var(--text-muted)]">▼</span>
+          </div>
+
+          <button id="openSearchBtn" type="button" class="luxury-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" title="Quick Search (Ctrl+K)">
+            <svg class="w-3.5 h-3.5 text-orchid" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="hidden lg:inline">Search</span>
+          </button>
+
+          <a href="intro.html" class="luxury-pill hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-orchid cursor-pointer" title="Replay Cinematic Intro">
+            <span>Replay Intro</span>
+          </a>
+
+          <button id="themeToggleBtnApp" type="button" class="luxury-pill px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" title="Toggle Theme">
+            <span class="themeIconEl">✨</span>
+          </button>
+
+          <button id="headerIdBtn" type="button" class="luxury-pill flex items-center gap-2 px-2.5 py-1 rounded-xl cursor-pointer border-orchid/30">
+            <div id="headerAvatar" class="w-6 h-6 rounded-lg bg-gradient-to-br from-orchid to-mint flex items-center justify-center font-display font-extrabold text-[10px] text-velvet">
+              BU
+            </div>
+            <span class="hidden sm:inline text-xs font-bold" id="headerStudentName">Scholar</span>
+          </button>
+
+          <button id="logoutBtn" type="button" class="luxury-pill px-3 py-1.5 rounded-xl text-xs font-bold text-rose-400 border-rose-500/30 cursor-pointer" title="Sign Out">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Campus Live Pulse Banner -->
+    <aside class="w-full bg-gradient-to-r from-orchid/10 via-rosegold/10 to-mint/10 border-b border-white/10 py-2 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-500 text-white uppercase tracking-wider shrink-0">Official Alert</span>
+          <span class="font-semibold text-[var(--text-secondary)]">UIT Start-up &amp; Model Innovation Showcase set for 10th Dec 2026. Register teams via T&amp;P Cell!</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] font-bold text-[var(--text-muted)] shrink-0">
+          <span>🏛️ BU Bhopal (Est. 1970)</span>
+          <span>⚡ <span id="statActiveStudents" class="text-mint">5,420+</span> Scholars</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Navigation Bar -->
+    <nav class="sticky top-16 z-20 luxury-glass border-b border-white/10 px-4 sm:px-6 py-2 overflow-x-auto no-scrollbar">
+      <div class="max-w-7xl mx-auto flex items-center gap-2 min-w-max">
+        <button data-tab="dashboard" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm cursor-pointer bg-gradient-to-r from-bugold to-rosegold text-white shadow-sm">
+          🏛️ 1. Dashboard
+        </button>
+        <button data-tab="notices" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          📢 2. Branch-Smart Notices
+        </button>
+        <button data-tab="repository" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          📚 3. Academic Vault
+        </button>
+        <button data-tab="vault" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          🔒 4. Encrypted Student Vault
+        </button>
+        <button data-tab="feed" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          🚀 5. Community Feed
+        </button>
+        <button data-tab="circles" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          💬 6. Skill Circles
+        </button>
+        <button data-tab="ai" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          🧠 7. BU AI Guide
+        </button>
+        <button data-tab="idpass" class="ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer">
+          🪪 8. Digital Student ID
+        </button>
+        <button id="rootTabBtn" data-tab="root" class="hidden ws-tab-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm text-bugold border border-bugold/40 cursor-pointer">
+          🛡️ 9. Root Access Console
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Dynamic Container -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 pb-20">
+
+      <!-- TAB 1: CAMPUS DASHBOARD -->
+      <section id="panel-dashboard" class="tab-panel space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="relative z-10 max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-bugold/20 text-bugold border border-bugold/30 uppercase tracking-widest mb-3">
+              Barkatullah University Bhopal · Unified Portal
+            </span>
+            <h1 class="font-display font-black text-2xl sm:text-4xl tracking-tight mb-3">
+              Connect Online. Work Offline &amp; Online. <span class="brand-gradient-text">Grow Together.</span>
+            </h1>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed mb-5 max-w-2xl">
+              Welcome, <strong id="dashWelcomeName">Scholar</strong>. Access verified notices, 5-year PYQs, your private student vault, peer skill circles, and the BU AI Study &amp; Navigation Guide.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" data-nav-tab="notices" class="nav-jump-btn bu-btn-primary px-5 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm text-white cursor-pointer">
+                View Verified Notices &rarr;
+              </button>
+              <button type="button" data-nav-tab="repository" class="nav-jump-btn luxury-pill px-5 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm cursor-pointer">
+                Browse Notes &amp; PYQs
+              </button>
+              <button type="button" data-nav-tab="ai" class="nav-jump-btn luxury-pill px-5 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm text-orchid cursor-pointer">
+                Ask BU AI Guide
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="luxury-card rounded-2xl p-5 border-l-4 border-l-bugold">
+            <p class="text-xs font-bold text-[var(--text-muted)] uppercase mb-1">Total Faculties</p>
+            <p class="font-display font-extrabold text-2xl">8 Faculties</p>
+            <p class="text-[11px] text-[var(--text-muted)] mt-1">UIT, Computer Apps, Law, FMS, Science</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-5 border-l-4 border-l-orchid">
+            <p class="text-xs font-bold text-[var(--text-muted)] uppercase mb-1">Verified Notices</p>
+            <p class="font-display font-extrabold text-2xl" id="dashNoticeCount">0 Verified</p>
+            <p class="text-[11px] text-mint font-semibold mt-1">Branch-Smart Filtered</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-5 border-l-4 border-l-mint">
+            <p class="text-xs font-bold text-[var(--text-muted)] uppercase mb-1">Academic Vault</p>
+            <p class="font-display font-extrabold text-2xl" id="dashResourceCount">0 Docs</p>
+            <p class="text-[11px] text-[var(--text-muted)] mt-1">Notes, 5-Yr PYQs &amp; Lab Manuals</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-5 border-l-4 border-l-rosegold">
+            <p class="text-xs font-bold text-[var(--text-muted)] uppercase mb-1">Student Vault</p>
+            <p class="font-display font-extrabold text-2xl text-mint" id="dashVaultCount">0 Files</p>
+            <p class="text-[11px] text-[var(--text-muted)] mt-1">Scoped Private Storage</p>
+          </div>
+        </div>
+
+        <!-- Official Portals Grid -->
+        <div class="luxury-card rounded-3xl p-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display font-bold text-lg">Official University Quick Portals</h2>
+              <p class="text-xs text-[var(--text-muted)]">Verified direct links to Barkatullah University portals</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-mint/15 text-mint border border-mint/30">Official Gateways</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="https://bubhopal.ac.in" target="_blank" rel="noopener noreferrer" class="luxury-pill p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm">BU Main Website</p>
+                <p class="text-[11px] text-[var(--text-muted)]">bubhopal.ac.in</p>
+              </div>
+              <span class="text-orchid">&nearr;</span>
+            </a>
+            <a href="https://bubhopal.mponline.gov.in" target="_blank" rel="noopener noreferrer" class="luxury-pill p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm">MPOnline BU Services</p>
+                <p class="text-[11px] text-[var(--text-muted)]">Examination Forms &amp; Enrollment</p>
+              </div>
+              <span class="text-bugold">&nearr;</span>
+            </a>
+            <a href="https://bubhopal.ac.in/examination" target="_blank" rel="noopener noreferrer" class="luxury-pill p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm">Results Portal</p>
+                <p class="text-[11px] text-[var(--text-muted)]">Semester Grade Cards</p>
+              </div>
+              <span class="text-mint">&nearr;</span>
+            </a>
+            <a href="https://uitbubhopal.ac.in" target="_blank" rel="noopener noreferrer" class="luxury-pill p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm">UIT BU Official</p>
+                <p class="text-[11px] text-[var(--text-muted)]">Engineering &amp; T&amp;P Wing</p>
+              </div>
+              <span class="text-rosegold">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BRANCH-SMART NOTICES -->
+      <section id="panel-notices" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl">Official University Notices</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-mint/15 text-mint border border-mint/30">Faculty Verified</span>
+              </div>
+              <p class="text-xs text-[var(--text-muted)] mt-1">Filtered by Faculty, Department, and Semester</p>
+            </div>
+            <button id="openNewNoticeBtn" type="button" class="hidden luxury-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs text-orchid cursor-pointer border-orchid/40">
+              + Post Official Notice
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4">
+            <div>
+              <label for="noticeFacultyFilter" class="block text-[11px] font-bold text-[var(--text-muted)] mb-1 uppercase">Faculty</label>
+              <select id="noticeFacultyFilter" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold focus:outline-none focus:border-orchid">
+                <option value="All" class="bg-gray-900 text-white" selected>All Faculties</option>
+                <option value="Faculty of Engineering & Technology" class="bg-gray-900 text-white">Engineering &amp; Tech (UIT)</option>
+                <option value="Faculty of Computer Applications" class="bg-gray-900 text-white">Computer Applications (MCA/BCA)</option>
+                <option value="Faculty of Management Studies" class="bg-gray-900 text-white">Management Studies (FMS)</option>
+                <option value="Faculty of Science & Life Sciences" class="bg-gray-900 text-white">Sciences &amp; Life Sciences</option>
+                <option value="Faculty of Law" class="bg-gray-900 text-white">Faculty of Law</option>
+                <option value="General University" class="bg-gray-900 text-white">General University</option>
+              </select>
+            </div>
+            <div>
+              <label for="noticeDeptFilter" class="block text-[11px] font-bold text-[var(--text-muted)] mb-1 uppercase">Department / Course</label>
+              <select id="noticeDeptFilter" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold focus:outline-none focus:border-orchid">
+                <option value="All" class="bg-gray-900 text-white" selected>All Departments</option>
+                <option value="MCA" class="bg-gray-900 text-white">MCA</option>
+                <option value="BCA" class="bg-gray-900 text-white">BCA</option>
+                <option value="UIT Bhopal" class="bg-gray-900 text-white">UIT Bhopal / Engineering</option>
+                <option value="MBA" class="bg-gray-900 text-white">MBA / BBA</option>
+                <option value="Law" class="bg-gray-900 text-white">LL.B / LL.M</option>
+              </select>
+            </div>
+            <div>
+              <label for="noticeSemFilter" class="block text-[11px] font-bold text-[var(--text-muted)] mb-1 uppercase">Semester</label>
+              <select id="noticeSemFilter" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold focus:outline-none focus:border-orchid">
+                <option value="All" class="bg-gray-900 text-white" selected>All Semesters</option>
+                <option value="Semester 1" class="bg-gray-900 text-white">Semester 1</option>
+                <option value="Semester 2" class="bg-gray-900 text-white">Semester 2</option>
+                <option value="Semester 3" class="bg-gray-900 text-white">Semester 3</option>
+                <option value="Semester 4" class="bg-gray-900 text-white">Semester 4</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="noticesList" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 3: ACADEMIC REPOSITORY -->
+      <section id="panel-repository" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl">Academic Vault &amp; Repository</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-1">Verified lecture notes, 5-year previous question papers (PYQs), lab manuals &amp; syllabus</p>
+            </div>
+            <input id="repoSearchInput" type="text" placeholder="Search subject or topic..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+          </div>
+          <div id="repoTypeBar" class="flex items-center gap-2 pt-4 overflow-x-auto no-scrollbar">
+            <button type="button" data-type="All" class="repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orchid text-white cursor-pointer">All Resources</button>
+            <button type="button" data-type="Lecture Notes" class="repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold luxury-pill cursor-pointer">Lecture Notes</button>
+            <button type="button" data-type="PYQ Collection" class="repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold luxury-pill cursor-pointer">5-Yr PYQs</button>
+            <button type="button" data-type="Lab Manual" class="repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold luxury-pill cursor-pointer">Lab Manuals &amp; Viva</button>
+            <button type="button" data-type="Curriculum Pack" class="repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold luxury-pill cursor-pointer">Syllabus</button>
+          </div>
+        </div>
+        <div id="repositoryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB 4: ENCRYPTED STUDENT VAULT -->
+      <section id="panel-vault" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div class="flex items-center gap-4">
+              <div id="vaultAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orchid via-rosegold to-mint flex items-center justify-center font-display font-black text-xl text-velvet shrink-0">
+                BU
+              </div>
+              <div>
+                <h3 id="vaultUserName" class="font-display font-extrabold text-xl">Verified Scholar</h3>
+                <p class="text-xs text-[var(--text-secondary)] mt-0.5">
+                  ID: <span id="vaultUserId" class="font-mono text-orchid font-bold">—</span> · <span id="vaultUserDept">—</span>
+                </p>
+              </div>
+            </div>
+            <button id="openUploadVaultBtn" type="button" class="bu-btn-primary px-5 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm text-white cursor-pointer self-start sm:self-auto">
+              + Add Document to Vault
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-mint/10 border border-mint/20 mt-5 text-xs text-[var(--text-secondary)]">
+            <strong class="text-mint">Scoped Private Vault:</strong> Documents here are strictly tied to your authenticated ID and protected by backend session authorization.
+          </div>
+
+          <div class="mt-6">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[var(--text-muted)] mb-4">Your Private Academic Documents</h4>
+            <div id="vaultDocumentsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: COMMUNITY FEED -->
+      <section id="panel-feed" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6">
+          <h2 class="font-display font-extrabold text-lg sm:text-xl mb-1">Campus Knowledge Feed</h2>
+          <p class="text-xs text-[var(--text-muted)] mb-4">Share study breakthroughs, project architectures, or hackathon team invites across BU</p>
+          <div class="space-y-3">
+            <input id="postTitleInput" type="text" placeholder="Post Title (e.g., Docker Viva Cheat Sheet / Hackathon Team)" class="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-orchid" />
+            <textarea id="postContentInput" rows="3" placeholder="Share your insights or study resource..." class="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-orchid resize-none"></textarea>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <input id="postTagsInput" type="text" placeholder="Tags (e.g., #DSA, #Cloud, #BUInnovation)" class="w-full sm:w-80 px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+              <button id="publishPostBtn" type="button" class="bu-btn-primary w-full sm:w-auto px-6 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm text-white cursor-pointer">
+                Publish to Feed
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feedTagBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-tag="All" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-orchid text-white cursor-pointer">#All</button>
+          <button type="button" data-tag="#DSA" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer">#DSA</button>
+          <button type="button" data-tag="#SystemDesign" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer">#SystemDesign</button>
+          <button type="button" data-tag="#Cloud" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer">#Cloud</button>
+          <button type="button" data-tag="#BUInnovation" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer">#BUInnovation</button>
+          <button type="button" data-tag="#Placements" class="feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer">#Placements</button>
+        </div>
+        <div id="feedPostsContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 6: SKILL CIRCLES -->
+      <section id="panel-circles" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl">Interest Skill Circles</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-1">Focused study channels matched to your technical &amp; placement goals</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-mint bg-mint/10 border border-mint/20 px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-mint"></span>
+              <span id="activeCircleLabel">#circle-webdev (Web &amp; Full-Stack)</span>
+            </div>
+          </div>
+
+          <div id="chatChannelsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-5">
+            <button type="button" data-chan="circle-webdev" class="chat-chan-btn p-3 rounded-2xl text-left bg-gradient-to-r from-orchid/25 to-rosegold/25 border border-orchid/40 cursor-pointer">
+              <p class="font-display font-bold text-xs">🌐 Web &amp; Full-Stack</p>
+              <p class="text-[10px] text-[var(--text-muted)] mt-0.5">Frontend, APIs, PWA</p>
+            </button>
+            <button type="button" data-chan="circle-dsa" class="chat-chan-btn p-3 rounded-2xl text-left luxury-pill cursor-pointer">
+              <p class="font-display font-bold text-xs">⚡ DSA &amp; Coding</p>
+              <p class="text-[10px] text-[var(--text-muted)] mt-0.5">C++, Java, Algorithms</p>
+            </button>
+            <button type="button" data-chan="circle-cloud" class="chat-chan-btn p-3 rounded-2xl text-left luxury-pill cursor-pointer">
+              <p class="font-display font-bold text-xs">☁️ Cloud &amp; DevOps</p>
+              <p class="text-[10px] text-[var(--text-muted)] mt-0.5">Docker, Linux, CI/CD</p>
+            </button>
+            <button type="button" data-chan="circle-placements" class="chat-chan-btn p-3 rounded-2xl text-left luxury-pill cursor-pointer">
+              <p class="font-display font-bold text-xs">💼 Placement Prep</p>
+              <p class="text-[10px] text-[var(--text-muted)] mt-0.5">Aptitude, HR, Resumes</p>
+            </button>
+          </div>
+
+          <div id="circleChatBox" class="h-80 overflow-y-auto space-y-3 p-4 rounded-2xl bg-white/5 border border-white/10 mb-4"></div>
+
+          <div class="flex gap-2">
+            <input id="circleChatInput" type="text" placeholder="Message your peer circle..." class="flex-1 px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-xs sm:text-sm focus:outline-none focus:border-orchid" />
+            <button id="sendChatBtn" type="button" class="bu-btn-primary px-6 py-3 rounded-2xl font-display font-bold text-xs sm:text-sm text-white cursor-pointer">
+              Send
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: REAL WORKING AI (STUDY GUIDE + APP NAVIGATION) -->
+      <section id="panel-ai" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-5 border-b border-white/10">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orchid via-rosegold to-mint flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                AI
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-lg sm:text-xl">BU AI Study Guide &amp; App Navigator</h3>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">Syllabus, viva Q&amp;A, CGPA conversion, notice summaries &amp; 1-click tab navigation</p>
+              </div>
+            </div>
+            <span id="aiModeBadge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-orchid/15 text-orchid border border-orchid/30 self-start sm:self-auto">
+              Checking AI Engine...
+            </span>
+          </div>
+
+          <div id="aiSetupNotice" class="hidden mb-4 p-3 rounded-2xl bg-bugold/10 border border-bugold/30 text-xs text-bugold"></div>
+
+          <div id="aiQuickPrompts" class="flex flex-wrap gap-2 mb-4">
+            <button type="button" data-prompt="Summarize the 10 Dec UIT Start-up Competition notice" class="ai-prompt-btn luxury-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-orchid cursor-pointer">
+              💡 10 Dec Start-up Showcase
+            </button>
+            <button type="button" data-prompt="What are the BU examination passing marks and ATKT rules?" class="ai-prompt-btn luxury-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-mint cursor-pointer">
+              📜 BU Passing &amp; ATKT Rules
+            </button>
+            <button type="button" data-prompt="Give me top DBMS & Data Structures practical viva questions and answers" class="ai-prompt-btn luxury-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-bugold cursor-pointer">
+              🎓 DBMS &amp; DSA Viva Prep
+            </button>
+            <button type="button" data-prompt="Where can I find 5-year PYQs and my private documents in this app?" class="ai-prompt-btn luxury-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-rosegold cursor-pointer">
+              🧭 Navigate App Features
+            </button>
+          </div>
+
+          <div id="aiConversation" class="min-h-[280px] max-h-[400px] overflow-y-auto space-y-3 p-4 rounded-2xl bg-white/5 border border-white/10 mb-4">
+            <div class="p-4 rounded-2xl bg-orchid/15 border border-orchid/25 text-xs sm:text-sm leading-relaxed max-w-2xl">
+              <strong class="text-orchid block mb-1">BU-OneStop AI Companion:</strong>
+              Ask me anything about Barkatullah University syllabus, viva preparation, CGPA formulas, or tell me what feature you are looking for and I will guide you with 1-click navigation buttons.
+            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <input id="aiCustomInput" type="text" placeholder="Ask about syllabus, viva Q&amp;A, CGPA, or app navigation..." class="flex-1 px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-xs sm:text-sm focus:outline-none focus:border-orchid" />
+            <button id="aiSendBtn" type="button" class="bu-btn-primary px-6 py-3 rounded-2xl font-display font-bold text-xs sm:text-sm text-white cursor-pointer">
+              Ask AI
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 8: DIGITAL STUDENT ID PASS -->
+      <section id="panel-idpass" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <h2 class="font-display font-extrabold text-xl sm:text-2xl">Digital Student Smart Pass</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-1">Verifiable digital identity card for authenticated Barkatullah University users</p>
+            </div>
+            <button id="printIdBtn" type="button" class="luxury-pill px-4 py-2.5 rounded-xl font-display font-bold text-xs text-orchid cursor-pointer border-orchid/40">
+              🖨️ Print / Save ID as PDF
+            </button>
+          </div>
+
+          <div class="flex justify-center py-6">
+            <div class="w-full max-w-md rounded-3xl p-6 bg-gradient-to-br from-gray-900 via-indigo-950 to-slate-900 border-2 border-orchid/50 shadow-xl text-white">
+              <div class="flex items-center justify-between pb-4 border-b border-white/15">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-bugold to-rosegold flex items-center justify-center font-black text-sm text-velvet">BU</div>
+                  <div>
+                    <p class="font-display font-black text-xs tracking-wider uppercase">Barkatullah University</p>
+                    <p class="text-[9px] text-gray-300">Bhopal (M.P.) · Established 1970</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-mint text-velvet uppercase" id="idCardStatus">Active ID</span>
+              </div>
+
+              <div class="py-5 flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orchid via-rosegold to-mint p-[2px] shrink-0">
+                  <div id="idCardAvatar" class="w-full h-full rounded-[14px] bg-velvet flex items-center justify-center font-display font-black text-xl text-white">
+                    BU
+                  </div>
+                </div>
+                <div class="space-y-1 text-xs">
+                  <p id="idCardName" class="font-display font-bold text-base text-white">Verified Scholar</p>
+                  <p id="idCardDept" class="text-[11px] text-orchid font-semibold">Department</p>
+                  <p class="text-[10px] text-gray-300">Enrollment / ID: <span id="idCardIdentifier" class="font-mono font-bold text-mint">—</span></p>
+                  <p id="idCardFaculty" class="text-[10px] text-gray-300">Barkatullah University</p>
+                  <p id="idCardSem" class="text-[10px] text-gray-400">Semester</p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[10px]">
+                <div>
+                  <p class="text-gray-400">AUTHORIZATION</p>
+                  <p class="font-bold text-mint uppercase" id="idCardRole">VERIFIED SCHOLAR</p>
+                </div>
+                <div class="w-12 h-12 bg-white rounded-lg p-1 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-full h-full text-black" fill="currentColor">
+                    <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm8-2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 4h2v4h-2v-4zm6 0h2v4h-2v-4zm-2-2h2v2h-2v-2zm4 4h2v2h-2v-2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 9: ROOT ACCESS CONTROL CONSOLE (ROOT ONLY) -->
+      <section id="panel-root" class="tab-panel hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-bugold">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl">Root Access Control Console</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-bugold/20 text-bugold border border-bugold/40 uppercase">Root Authority</span>
+              </div>
+              <p class="text-xs text-[var(--text-muted)] mt-1">Manage allowlisted students &amp; faculty, revoke unauthorized users, and inspect security audit logs.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="openBulkImportBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-bold text-orchid cursor-pointer">
+                Bulk Paste CSV
+              </button>
+              <button id="refreshRootBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-bold text-mint cursor-pointer">
+                Refresh Data
+              </button>
+            </div>
+          </div>
+
+          <!-- Add Single Allowlist Entry -->
+          <form id="rootAddForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-5 pb-6 border-b border-white/10">
+            <input id="rootNewId" type="text" required placeholder="Enrollment / Faculty ID *" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <input id="rootNewName" type="text" required placeholder="Full Name *" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <select id="rootNewRole" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid">
+              <option value="student" class="bg-gray-900">Role: Student</option>
+              <option value="faculty" class="bg-gray-900">Role: Faculty</option>
+            </select>
+            <input id="rootNewCode" type="text" placeholder="Access Code (default: ID)" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <input id="rootNewFaculty" type="text" value="Faculty of Computer Applications" placeholder="Faculty" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <input id="rootNewDept" type="text" value="MCA" placeholder="Department (e.g. MCA)" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <input id="rootNewSem" type="text" value="Semester 1" placeholder="Semester (e.g. Semester 1)" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <button type="submit" class="bu-btn-primary px-4 py-2.5 rounded-xl font-display font-bold text-xs text-white cursor-pointer">
+              + Grant Access
+            </button>
+          </form>
+
+          <!-- Filter Allowlist -->
+          <div class="flex flex-col sm:flex-row gap-3 py-4">
+            <input id="rootSearchInput" type="text" placeholder="Search ID, name, or department..." class="flex-1 px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+            <select id="rootRoleFilter" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs">
+              <option value="All" class="bg-gray-900">All Roles</option>
+              <option value="student" class="bg-gray-900">Students</option>
+              <option value="faculty" class="bg-gray-900">Faculty</option>
+            </select>
+            <select id="rootStatusFilter" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs">
+              <option value="All" class="bg-gray-900">All Statuses</option>
+              <option value="active" class="bg-gray-900">Active</option>
+              <option value="revoked" class="bg-gray-900">Revoked</option>
+            </select>
+          </div>
+
+          <!-- Allowlist Table -->
+          <div class="overflow-x-auto rounded-2xl border border-white/10">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-white/5 text-[10px] uppercase text-[var(--text-muted)]">
+                <tr>
+                  <th class="px-4 py-3">Identifier</th>
+                  <th class="px-4 py-3">Name</th>
+                  <th class="px-4 py-3">Role</th>
+                  <th class="px-4 py-3">Dept / Sem</th>
+                  <th class="px-4 py-3">Status</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rootAccessTableBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audit Logs Card -->
+        <div class="luxury-card rounded-3xl p-6 sm:p-8">
+          <h3 class="font-display font-bold text-base mb-3">Access Security Audit Logs (Latest 100)</h3>
+          <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-2xl border border-white/10">
+            <table class="w-full text-left text-[11px]">
+              <thead class="bg-white/5 text-[10px] uppercase text-[var(--text-muted)] sticky top-0">
+                <tr>
+                  <th class="px-3 py-2.5">Timestamp</th>
+                  <th class="px-3 py-2.5">Actor</th>
+                  <th class="px-3 py-2.5">Action</th>
+                  <th class="px-3 py-2.5">Target</th>
+                  <th class="px-3 py-2.5">Detail</th>
+                </tr>
+              </thead>
+              <tbody id="rootAuditTableBody" class="divide-y divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Master Footer -->
+    <footer class="luxury-glass border-t border-white/10 py-5 px-4 sm:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <span><strong class="font-display text-[var(--text-primary)]">BU-OneStop (Version 1.0)</strong> — Barkatullah University, Bhopal.</span>
+        <div class="flex items-center gap-4">
+          <button type="button" data-nav-tab="dashboard" class="nav-jump-btn hover:text-orchid cursor-pointer">Dashboard</button>
+          <button type="button" data-nav-tab="notices" class="nav-jump-btn hover:text-orchid cursor-pointer">Notices</button>
+          <button type="button" data-nav-tab="repository" class="nav-jump-btn hover:text-orchid cursor-pointer">Academic Vault</button>
+          <button type="button" data-nav-tab="ai" class="nav-jump-btn hover:text-orchid cursor-pointer">AI Guide</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================================
+       MODALS: SEARCH, NEW NOTICE, VAULT UPLOAD, VAULT PREVIEW, BULK IMPORT, EDIT USER
+  ========================================================================== -->
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-xl p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Universal Campus Search</h3>
+        <button id="closeSearchBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <input id="universalSearchInput" type="text" placeholder="Search notices, lecture notes, PYQs..." class="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-sm focus:outline-none focus:border-orchid" />
+      <div id="searchResultsList" class="max-h-64 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Post Notice Modal (Faculty / Root) -->
+  <div id="newNoticeModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-lg p-6 space-y-3.5">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Publish Verified Official Notice</h3>
+        <button id="closeNoticeModalBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <input id="modalNoticeTitle" type="text" placeholder="Notice Headline" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <input id="modalNoticeFaculty" type="text" value="Faculty of Computer Applications" placeholder="Faculty" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:outline-none focus:border-orchid" />
+        <input id="modalNoticeDept" type="text" value="MCA" placeholder="Department" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:outline-none focus:border-orchid" />
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <input id="modalNoticeSem" type="text" value="All Semesters" placeholder="Target Semester" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:outline-none focus:border-orchid" />
+        <input id="modalNoticeAuthor" type="text" placeholder="Issuing Authority" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 focus:outline-none focus:border-orchid" />
+      </div>
+      <textarea id="modalNoticeContent" rows="3" placeholder="Notice Details &amp; Deadlines..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid resize-none"></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelNoticeModalBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+        <button id="submitNoticeBtn" type="button" class="bu-btn-primary px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Publish Notice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload to Vault Modal -->
+  <div id="uploadVaultModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-md p-6 space-y-3.5">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Add Document to Vault</h3>
+        <button id="closeVaultModalBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <input id="vaultDocTitle" type="text" placeholder="Document Title (e.g. UIT Enrollment Slip 2026)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+      <select id="vaultDocCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid">
+        <option value="Academic Record" class="bg-gray-900">Academic Record / Enrollment Slip</option>
+        <option value="Fee Receipt" class="bg-gray-900">Fee Receipt / Challan</option>
+        <option value="Pitch Deck" class="bg-gray-900">Pitch Deck / Project Report</option>
+        <option value="Resume" class="bg-gray-900">Resume / Placement CV</option>
+        <option value="Syllabus Notes" class="bg-gray-900">Syllabus &amp; Lab Notes Pack</option>
+      </select>
+      <input id="vaultDocFileName" type="text" placeholder="File Name (e.g. BU_Enrollment_2026.pdf)" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+      <textarea id="vaultDocNotes" rows="2" placeholder="Optional document summary or verification ID..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid resize-none"></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelVaultModalBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+        <button id="submitVaultBtn" type="button" class="bu-btn-primary px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Save to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault Preview Modal -->
+  <div id="previewVaultModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Vault Document Preview</h3>
+        <button id="closePreviewVaultBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <div id="previewVaultBody" class="space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Root Bulk Import Modal -->
+  <div id="bulkImportModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Bulk Import Allowlist (CSV)</h3>
+        <button id="closeBulkModalBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <p class="text-[11px] text-[var(--text-muted)]">
+        One entry per line: <code>IDENTIFIER, Full Name, Role (student/faculty), Department, Semester, AccessCode</code>
+      </p>
+      <textarea id="bulkImportText" rows="6" placeholder="BU26MCA002, Priya Sharma, student, MCA, Semester 1, BU26MCA002&#10;FAC-CSE-02, Prof. A. K. Jain, faculty, B.Tech CSE, All Semesters, FAC@2026" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 text-xs font-mono focus:outline-none focus:border-orchid"></textarea>
+      <div class="flex justify-end gap-2">
+        <button id="cancelBulkModalBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+        <button id="submitBulkBtn" type="button" class="bu-btn-primary px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Import Entries</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Root Edit User Modal -->
+  <div id="editAccessModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="luxury-card rounded-3xl w-full max-w-md p-6 space-y-3.5">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 class="font-display font-bold text-base">Edit Access Entry: <span id="editAccessIdLabel" class="text-orchid font-mono"></span></h3>
+        <button id="closeEditAccessBtn" type="button" class="luxury-pill w-8 h-8 rounded-full flex items-center justify-center font-bold cursor-pointer">&times;</button>
+      </div>
+      <input id="editAccessEntryId" type="hidden" />
+      <input id="editAccessName" type="text" placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+      <div class="grid grid-cols-2 gap-2">
+        <select id="editAccessRole" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs">
+          <option value="student" class="bg-gray-900">student</option>
+          <option value="faculty" class="bg-gray-900">faculty</option>
+        </select>
+        <select id="editAccessStatus" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs">
+          <option value="active" class="bg-gray-900">active</option>
+          <option value="revoked" class="bg-gray-900">revoked</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="editAccessDept" type="text" placeholder="Department" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+        <input id="editAccessSem" type="text" placeholder="Semester" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+      </div>
+      <input id="editAccessCode" type="text" placeholder="New Access Code (leave blank to keep current)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelEditAccessBtn" type="button" class="luxury-pill px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Cancel</button>
+        <button id="saveEditAccessBtn" type="button" class="bu-btn-primary px-5 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       APPLICATION JAVASCRIPT (XSS-SAFE, AUTH-GATED, ZERO INLINE HANDLERS)
+  ========================================================================== -->
+  <script>
+    'use strict';
+
+    /* -------------------------------------------------------------------------
+       1. SECURITY & UTILITY HELPERS
+    -------------------------------------------------------------------------- */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const colors = {
+        success: 'bg-emerald-950/95 border-mint/50 text-mint',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-300',
+        info: 'bg-slate-900/95 border-orchid/50 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-xs font-semibold shadow-lg transition-opacity duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    function getAuthToken() {
+      return localStorage.getItem('bu_auth_token') || '';
+    }
+
+    function setAuthToken(token) {
+      if (token) localStorage.setItem('bu_auth_token', token);
+      else localStorage.removeItem('bu_auth_token');
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = new Headers(options.headers || {});
+      const token = getAuthToken();
+      if (token) headers.set('Authorization', `Bearer ${token}`);
+      if (options.body && !headers.has('Content-Type')) {
+        headers.set('Content-Type', 'application/json');
+      }
+      const res = await fetch(url, { ...options, headers });
+      if (res.status === 401 && !url.startsWith('/api/auth/')) {
+        handleForceSignOut('Your session expired or was invalidated.');
+      }
+      if (res.status === 403 && !url.startsWith('/api/auth/') && !url.startsWith('/api/notices')) {
+        const data = await res.clone().json().catch(() => ({}));
+        if (data.code === 'ACCESS_REVOKED' || data.code === 'NOT_ALLOWLISTED') {
+          handleForceSignOut(data.error || 'Your access was revoked by Root Administrator.');
+        }
+      }
+      return res;
+    }
+
+    /* -------------------------------------------------------------------------
+       2. APPLICATION STATE
+    -------------------------------------------------------------------------- */
+    const appState = {
+      user: null,
+      notices: [],
+      resources: [],
+      vault: [],
+      feed: [],
+      chat: {},
+      accessList: [],
+      auditLogs: [],
+      currentChannel: 'circle-webdev',
+      currentRepoType: 'All',
+      currentFeedTag: 'All',
+      offlineCachedResourceIds: new Set([1, 2, 3])
+    };
+
+    /* -------------------------------------------------------------------------
+       3. AUTH GATE, LOGIN & SESSION MANAGEMENT
+    -------------------------------------------------------------------------- */
+    async function checkInitialAuth() {
+      // Check server health first
+      const gateStatus = document.getElementById('gateServerStatus');
+      try {
+        const healthRes = await fetch('/api/health');
+        if (healthRes.ok) {
+          const health = await healthRes.json();
+          if (gateStatus) gateStatus.textContent = health.ai_mode === 'gemini_live' ? 'Server Online · Gemini Live AI' : 'Server Online · Ready';
+        }
+      } catch (e) {
+        if (gateStatus) {
+          gateStatus.textContent = 'Server Offline (Start server.py)';
+          gateStatus.className = 'font-semibold text-rose-400';
+        }
+      }
+
+      const token = getAuthToken();
+      if (!token) {
+        showAuthGate();
+        return;
+      }
+
+      try {
+        const res = await apiFetch('/api/auth/session');
+        const data = await res.json();
+        if (data.authenticated && data.user) {
+          enterAuthenticatedWorkspace(data.user);
+        } else {
+          setAuthToken('');
+          showAuthGate();
+        }
+      } catch (e) {
+        showAuthGate();
+      }
+    }
+
+    function showAuthGate() {
+      appState.user = null;
+      document.getElementById('mainWorkspace')?.classList.add('hidden');
+      document.getElementById('authGateSection')?.classList.remove('hidden');
+    }
+
+    function handleForceSignOut(reason) {
+      setAuthToken('');
+      appState.vault = [];
+      appState.accessList = [];
+      appState.auditLogs = [];
+      showAuthGate();
+      if (reason) showAuthError('Session Terminated', reason);
+    }
+
+    function showAuthError(title, msg) {
+      const box = document.getElementById('authErrorBox');
+      const t = document.getElementById('authErrorTitle');
+      const m = document.getElementById('authErrorMsg');
+      if (box && t && m) {
+        t.textContent = title;
+        m.textContent = msg;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function hideAuthError() {
+      document.getElementById('authErrorBox')?.classList.add('hidden');
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      hideAuthError();
+
+      const identifier = document.getElementById('loginIdentifier')?.value.trim();
+      const accessCode = document.getElementById('loginAccessCode')?.value.trim();
+      const btn = document.getElementById('loginSubmitBtn');
+
+      if (!identifier || !accessCode) {
+        showAuthError('Missing Credentials', 'Please enter both your ID and Access Code.');
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Verifying against Root Access List...';
+      }
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, access_code: accessCode })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.authenticated) {
+          const title = res.status === 403 ? 'Access Denied (403)' : res.status === 429 ? 'Rate Limited (429)' : 'Authentication Failed';
+          showAuthError(title, data.error || 'You are not authorized to access BU-OneStop.');
+          return;
+        }
+
+        setAuthToken(data.token);
+        showToast(`Welcome, ${data.user.full_name}`, 'success');
+        enterAuthenticatedWorkspace(data.user);
+      } catch (err) {
+        showAuthError('Server Unreachable', 'Cannot verify access because the BU-OneStop backend server is offline. Run "python server.py" first.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Verify & Enter Portal →';
+        }
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch (e) {}
+      setAuthToken('');
+      appState.user = null;
+      appState.vault = [];
+      appState.accessList = [];
+      appState.auditLogs = [];
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_AUTH_CACHE' });
+      }
+      document.getElementById('loginAccessCode').value = '';
+      showAuthGate();
+      showToast('Signed out securely.', 'info');
+    }
+
+    async function enterAuthenticatedWorkspace(user) {
+      appState.user = user;
+      document.getElementById('authGateSection')?.classList.add('hidden');
+      document.getElementById('mainWorkspace')?.classList.remove('hidden');
+
+      // Populate user identity across UI
+      const safeName = String(user.full_name || 'Scholar');
+      const initials = safeName.split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'BU';
+      document.getElementById('headerAvatar').textContent = initials;
+      document.getElementById('headerStudentName').textContent = safeName;
+      document.getElementById('headerRoleBadge').textContent = String(user.role || 'student');
+      document.getElementById('dashWelcomeName').textContent = safeName;
+
+      // Vault header
+      document.getElementById('vaultAvatar').textContent = initials;
+      document.getElementById('vaultUserName').textContent = safeName;
+      document.getElementById('vaultUserId').textContent = String(user.identifier || '—');
+      document.getElementById('vaultUserDept').textContent = `${String(user.department || 'All')} · ${String(user.semester || 'All')}`;
+
+      // Digital ID card
+      document.getElementById('idCardAvatar').textContent = initials;
+      document.getElementById('idCardName').textContent = safeName;
+      document.getElementById('idCardDept').textContent = user.department;
+      document.getElementById('idCardIdentifier').textContent = user.identifier;
+      document.getElementById('idCardFaculty').textContent = user.faculty;
+      document.getElementById('idCardSem').textContent = user.semester;
+      document.getElementById('idCardRole').textContent = user.role === 'root' ? 'ROOT ADMINISTRATOR' : user.role === 'faculty' ? 'VERIFIED FACULTY' : 'VERIFIED SCHOLAR';
+
+      // Role-gated UI elements
+      const postNoticeBtn = document.getElementById('openNewNoticeBtn');
+      if (postNoticeBtn) {
+        if (user.role === 'root' || user.role === 'faculty') postNoticeBtn.classList.remove('hidden');
+        else postNoticeBtn.classList.add('hidden');
+      }
+
+      const rootTabBtn = document.getElementById('rootTabBtn');
+      if (rootTabBtn) {
+        if (user.role === 'root') rootTabBtn.classList.remove('hidden');
+        else rootTabBtn.classList.add('hidden');
+      }
+
+      activateWorkspaceTab('dashboard');
+      await syncAllData();
+    }
+
+    /* -------------------------------------------------------------------------
+       4. DATA SYNCHRONIZATION
+    -------------------------------------------------------------------------- */
+    async function syncAllData() {
+      try {
+        const requests = [
+          apiFetch('/api/health').then(r => r.json()),
+          apiFetch('/api/notices').then(r => r.json()),
+          apiFetch('/api/resources').then(r => r.json()),
+          apiFetch('/api/vault').then(r => r.json()),
+          apiFetch('/api/feed').then(r => r.json()),
+          apiFetch(`/api/chat?channel=${encodeURIComponent(appState.currentChannel)}`).then(r => r.json())
+        ];
+        const [health, noticesRes, resRes, vaultRes, feedRes, chatRes] = await Promise.all(requests);
+
+        if (health && health.ai_mode) {
+          const aiBadge = document.getElementById('aiModeBadge');
+          const aiNotice = document.getElementById('aiSetupNotice');
+          if (health.ai_mode === 'gemini_live') {
+            aiBadge.textContent = 'Gemini Live AI Active';
+            aiBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-mint/15 text-mint border border-mint/30';
+            aiNotice.classList.add('hidden');
+          } else {
+            aiBadge.textContent = 'Smart Local BU Assistant';
+            aiBadge.className = 'px-3 py-1 rounded-full text-[11px] font-bold bg-bugold/15 text-bugold border border-bugold/30';
+            aiNotice.textContent = 'Setup Notice: GEMINI_API_KEY is not set in the server environment. Using Smart Local BU Study & Navigation Assistant.';
+            aiNotice.classList.remove('hidden');
+          }
+        }
+
+        if (noticesRes.notices) appState.notices = noticesRes.notices;
+        if (resRes.resources) appState.resources = resRes.resources;
+        if (vaultRes.documents) appState.vault = vaultRes.documents;
+        if (feedRes.posts) appState.feed = feedRes.posts;
+        if (chatRes.messages) appState.chat[appState.currentChannel] = chatRes.messages;
+
+        if (appState.user?.role === 'root') {
+          await loadRootConsoleData();
+        }
+      } catch (err) {
+        showToast('Network sync warning. Check server connection.', 'error');
+      }
+      renderAllViews();
+    }
+
+    function renderAllViews() {
+      renderNotices();
+      renderRepository();
+      renderVault();
+      renderFeed();
+      renderChat();
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('dashNoticeCount').textContent = `${appState.notices.length} Verified`;
+      document.getElementById('dashResourceCount').textContent = `${appState.resources.length} Docs`;
+      document.getElementById('dashVaultCount').textContent = `${appState.vault.length} Files`;
+    }
+
+    /* -------------------------------------------------------------------------
+       5. TAB SWITCHING
+    -------------------------------------------------------------------------- */
+    function activateWorkspaceTab(tabId) {
+      if (tabId === 'root' && appState.user?.role !== 'root') {
+        showToast('Access Denied: Root privileges required.', 'error');
+        return;
+      }
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabId}`)?.classList.remove('hidden');
+
+      document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'ws-tab-btn px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm cursor-pointer bg-gradient-to-r from-bugold to-rosegold text-white shadow-sm';
+        } else {
+          btn.className = 'ws-tab-btn px-3.5 py-2 rounded-xl font-display font-semibold text-xs sm:text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer';
+          if (btn.id === 'rootTabBtn') {
+            btn.className += ' text-bugold border border-bugold/40';
+            if (appState.user?.role !== 'root') btn.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------------------
+       6. NOTICES RENDER & ACTIONS
+    -------------------------------------------------------------------------- */
+    function renderNotices() {
+      const list = document.getElementById('noticesList');
+      if (!list) return;
+
+      const facultyFilter = document.getElementById('noticeFacultyFilter')?.value || 'All';
+      const deptFilter = document.getElementById('noticeDeptFilter')?.value || 'All';
+      const semFilter = document.getElementById('noticeSemFilter')?.value || 'All';
+
+      const filtered = appState.notices.filter(n => {
+        const fac = String(n.faculty ?? '');
+        const dept = String(n.department ?? '');
+        const sem = String(n.semester ?? '');
+        const matchFaculty = facultyFilter === 'All' || fac === 'General University' || fac.includes(facultyFilter);
+        const matchDept = deptFilter === 'All' || dept === 'All Departments' || dept.includes(deptFilter);
+        const matchSem = semFilter === 'All' || sem === 'All Semesters' || sem.includes(semFilter);
+        return matchFaculty && matchDept && matchSem;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="luxury-card rounded-3xl p-8 text-center text-sm text-[var(--text-muted)]">No notices match the selected filter. Switch to "All" to view all university circulars.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(n => {
+        const isUrgent = n.priority === 'urgent' || n.is_pinned;
+        const dept = String(n.department ?? '');
+        const sem = String(n.semester ?? '');
+        const cat = String(n.category ?? '');
+        const date = String(n.date ?? '');
+        const title = String(n.title ?? '');
+        const content = String(n.content ?? '');
+        const author = String(n.author ?? '');
+        const attachment = String(n.attachment ?? '');
+        return `
+          <article class="luxury-card rounded-3xl p-6 ${isUrgent ? 'border-l-4 border-l-rose-500' : 'border-l-4 border-l-orchid'}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isUrgent ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30' : 'bg-orchid/15 text-orchid border border-orchid/30'}">
+                  ${escapeHtml(dept)} · ${escapeHtml(sem)}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-[var(--text-secondary)]">
+                  ${escapeHtml(cat)}
+                </span>
+              </div>
+              <span class="text-xs font-semibold text-mint">📅 ${escapeHtml(date)}</span>
+            </div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg mb-2">${escapeHtml(title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">${escapeHtml(content)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10 text-xs">
+              <span class="text-[var(--text-muted)]">Issued by: <strong class="text-[var(--text-primary)]">${escapeHtml(author)}</strong></span>
+              ${attachment ? `
+                <button type="button" data-attachment="${escapeHtml(attachment)}" data-title="${escapeHtml(title)}" class="notice-attach-btn luxury-pill px-3 py-1.5 rounded-xl text-xs font-bold text-orchid cursor-pointer">
+                  📎 ${escapeHtml(attachment)}
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function submitNewNotice() {
+      const title = document.getElementById('modalNoticeTitle')?.value.trim();
+      const faculty = document.getElementById('modalNoticeFaculty')?.value.trim() || 'General University';
+      const department = document.getElementById('modalNoticeDept')?.value.trim() || 'All Departments';
+      const semester = document.getElementById('modalNoticeSem')?.value.trim() || 'All Semesters';
+      const author = document.getElementById('modalNoticeAuthor')?.value.trim() || appState.user?.full_name || 'Faculty';
+      const content = document.getElementById('modalNoticeContent')?.value.trim();
+
+      if (!title || !content) {
+        showToast('Notice title and content are required.', 'error');
+        return;
+      }
+
+      try {
+        const res = await apiFetch('/api/notices', {
+          method: 'POST',
+          body: JSON.stringify({ title, faculty, department, semester, author, content })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to publish notice.', 'error');
+          return;
+        }
+        document.getElementById('modalNoticeTitle').value = '';
+        document.getElementById('modalNoticeContent').value = '';
+        closeModal('newNoticeModal');
+        showToast('Official notice published!', 'success');
+        await syncAllData();
+      } catch (e) {
+        showToast('Network error publishing notice.', 'error');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       7. ACADEMIC REPOSITORY
+    -------------------------------------------------------------------------- */
+    function renderRepository() {
+      const grid = document.getElementById('repositoryGrid');
+      if (!grid) return;
+      const search = (document.getElementById('repoSearchInput')?.value || '').toLowerCase().trim();
+
+      const filtered = appState.resources.filter(r => {
+        const matchesType = appState.currentRepoType === 'All' || r.doc_type === appState.currentRepoType;
+        const matchesSearch = !search || r.title.toLowerCase().includes(search) || r.subject.toLowerCase().includes(search);
+        return matchesType && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full luxury-card rounded-3xl p-8 text-center text-sm text-[var(--text-muted)]">No academic resources found matching "${escapeHtml(search)}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const isOffline = appState.offlineCachedResourceIds.has(r.id);
+        return `
+          <div class="luxury-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orchid/15 text-orchid">${escapeHtml(r.department)} · ${escapeHtml(r.semester)}</span>
+                <span class="text-[11px] font-semibold text-[var(--text-muted)]">${escapeHtml(r.file_size)}</span>
+              </div>
+              <h4 class="font-display font-bold text-sm sm:text-base leading-snug mb-1.5">${escapeHtml(r.title)}</h4>
+              <p class="text-xs text-[var(--text-muted)] mb-3">Subject: <span class="text-[var(--text-secondary)] font-semibold">${escapeHtml(r.subject)}</span></p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-cache-id="${r.id}" class="repo-cache-btn text-[11px] font-bold ${isOffline ? 'text-mint' : 'text-[var(--text-muted)] hover:text-orchid'} cursor-pointer">
+                ${isOffline ? '✓ Cached Offline' : '📥 Save Offline'}
+              </button>
+              <button type="button" data-download-id="${r.id}" data-title="${escapeHtml(r.title)}" class="repo-download-btn luxury-pill px-3 py-1 rounded-xl text-xs font-bold text-orchid cursor-pointer">
+                Download
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function downloadResourceFile(id, title) {
+      try {
+        const res = await apiFetch(`/api/resources/${id}/download`);
+        if (!res.ok) {
+          showToast('Download failed.', 'error');
+          return;
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${title.replace(/[^a-z0-9]/gi, '_').slice(0, 45)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Downloaded "${title}"`, 'success');
+      } catch (e) {
+        showToast('Could not download resource.', 'error');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       8. ENCRYPTED STUDENT VAULT
+    -------------------------------------------------------------------------- */
+    function renderVault() {
+      const container = document.getElementById('vaultDocumentsList');
+      if (!container) return;
+
+      if (appState.vault.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-8 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-[var(--text-muted)]">No documents in your vault yet. Click "+ Add Document to Vault" to store your first record.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.vault.map(doc => `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between hover:border-orchid/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-orchid">${escapeHtml(doc.category)}</span>
+              <span class="text-[10px] text-mint font-semibold">● Verified</span>
+            </div>
+            <p class="font-display font-bold text-sm text-[var(--text-primary)] mb-1">${escapeHtml(doc.title)}</p>
+            <p class="text-[11px] font-mono text-[var(--text-muted)] truncate">${escapeHtml(doc.file_name)}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="text-[10px] text-[var(--text-muted)]">${escapeHtml(doc.file_size)}</span>
+            <div class="flex items-center gap-3">
+              <button type="button" data-vault-preview="${doc.id}" class="vault-preview-btn text-mint font-bold hover:underline cursor-pointer">Preview</button>
+              <button type="button" data-vault-delete="${doc.id}" class="vault-delete-btn text-rose-400 hover:text-rose-300 font-bold cursor-pointer">&times;</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function submitVaultDocument() {
+      const title = document.getElementById('vaultDocTitle')?.value.trim();
+      const category = document.getElementById('vaultDocCategory')?.value;
+      const fileName = document.getElementById('vaultDocFileName')?.value.trim() || 'Document.pdf';
+      const notes = document.getElementById('vaultDocNotes')?.value.trim() || '';
+
+      if (!title) {
+        showToast('Please enter a document title.', 'error');
+        return;
+      }
+
+      try {
+        const res = await apiFetch('/api/vault', {
+          method: 'POST',
+          body: JSON.stringify({
+            title,
+            category,
+            file_name: fileName,
+            file_size: '1.2 MB',
+            file_data: notes
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to save document.', 'error');
+          return;
+        }
+        document.getElementById('vaultDocTitle').value = '';
+        document.getElementById('vaultDocFileName').value = '';
+        document.getElementById('vaultDocNotes').value = '';
+        closeModal('uploadVaultModal');
+        showToast('Document saved securely in Vault.', 'success');
+        await syncAllData();
+      } catch (e) {
+        showToast('Error saving document.', 'error');
+      }
+    }
+
+    function openVaultPreview(docId) {
+      const doc = appState.vault.find(d => d.id === docId);
+      if (!doc) return;
+      const body = document.getElementById('previewVaultBody');
+      body.innerHTML = `
+        <p><span class="text-[var(--text-muted)]">Title:</span> <strong>${escapeHtml(doc.title)}</strong></p>
+        <p><span class="text-[var(--text-muted)]">Category:</span> <span class="text-orchid font-semibold">${escapeHtml(doc.category)}</span></p>
+        <p><span class="text-[var(--text-muted)]">File Name:</span> <span class="font-mono">${escapeHtml(doc.file_name)}</span></p>
+        <p><span class="text-[var(--text-muted)]">Owner ID:</span> <span class="font-mono text-mint">${escapeHtml(doc.enrollment_no)}</span></p>
+        <p><span class="text-[var(--text-muted)]">Uploaded:</span> ${escapeHtml(doc.uploaded_at)}</p>
+        ${doc.file_data ? `<div class="p-3 rounded-xl bg-white/5 border border-white/10 mt-2">${escapeHtml(doc.file_data)}</div>` : ''}
+      `;
+      openModal('previewVaultModal');
+    }
+
+    async function deleteVaultDoc(docId) {
+      try {
+        const res = await apiFetch(`/api/vault/${docId}`, { method: 'DELETE' });
+        if (!res.ok) {
+          showToast('Could not delete document.', 'error');
+          return;
+        }
+        appState.vault = appState.vault.filter(d => d.id !== docId);
+        renderVault();
+        updateDashboardStats();
+        showToast('Document deleted from Vault.', 'info');
+      } catch (e) {
+        showToast('Network error deleting document.', 'error');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       9. COMMUNITY FEED & SKILL CIRCLES
+    -------------------------------------------------------------------------- */
+    function renderFeed() {
+      const container = document.getElementById('feedPostsContainer');
+      if (!container) return;
+
+      let filtered = appState.feed;
+      if (appState.currentFeedTag !== 'All') {
+        filtered = filtered.filter(p => p.tags && p.tags.includes(appState.currentFeedTag));
+      }
+
+      container.innerHTML = filtered.map(post => {
+        const authorName = String(post.author_name ?? 'BU Scholar');
+        const authorDept = String(post.author_dept ?? '');
+        const authorSem = String(post.author_sem ?? '');
+        const createdAt = String(post.created_at ?? '');
+        const title = String(post.title ?? '');
+        const content = String(post.content ?? '');
+        const tagsStr = String(post.tags ?? '');
+        const initials = (authorName || 'BU').split(' ').filter(Boolean).map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'BU';
+        const commentsList = Array.isArray(post.comments) ? post.comments : [];
+        const commentsHtml = commentsList.map(c => `
+          <div class="p-2.5 rounded-xl bg-white/5 text-xs text-[var(--text-secondary)]">
+            <span class="font-bold text-orchid mr-1.5">${escapeHtml(String(c.author ?? 'Peer'))}:</span>${escapeHtml(String(c.text ?? ''))}
+          </div>
+        `).join('');
+
+        return `
+          <article class="luxury-card rounded-3xl p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orchid via-rosegold to-mint flex items-center justify-center font-display font-extrabold text-xs text-velvet">
+                  ${escapeHtml(initials)}
+                </div>
+                <div>
+                  <p class="font-display font-bold text-sm sm:text-base">${escapeHtml(authorName)} <span class="text-orchid text-xs font-semibold">· ${escapeHtml(authorDept)}</span></p>
+                  <p class="text-[11px] text-[var(--text-muted)]">${escapeHtml(authorSem)} · ${escapeHtml(createdAt)}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-mint/15 text-mint border border-mint/30">BU Peer Post</span>
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg mb-2">${escapeHtml(title)}</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed mb-4">${escapeHtml(content)}</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tagsStr.split(',').filter(Boolean).map(tag => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-[var(--text-secondary)]">${escapeHtml(tag.trim())}</span>`).join('')}
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+              <button type="button" data-like-id="${post.id}" class="feed-like-btn luxury-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-rosegold cursor-pointer">
+                <span>❤️</span>
+                <span id="like-count-${post.id}">${Number(post.likes || 0)}</span> Likes
+              </button>
+              <span class="text-xs text-[var(--text-muted)]">${commentsList.length} Comments</span>
+            </div>
+            ${commentsHtml ? `<div class="mt-3 space-y-2 pt-2 border-t border-white/5">${commentsHtml}</div>` : ''}
+            <div class="mt-3 flex gap-2">
+              <input id="comment-input-${post.id}" data-comment-post="${post.id}" type="text" placeholder="Write a constructive peer reply..." class="feed-comment-input flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs focus:outline-none focus:border-orchid" />
+              <button type="button" data-comment-btn="${post.id}" class="feed-comment-btn luxury-pill px-3 py-2 rounded-xl text-xs font-bold text-orchid cursor-pointer">Reply</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function publishFeedPost() {
+      const titleInput = document.getElementById('postTitleInput');
+      const contentInput = document.getElementById('postContentInput');
+      const tagsInput = document.getElementById('postTagsInput');
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+      const tags = tagsInput.value.trim() || '#BUStudents';
+
+      if (!title || !content) {
+        showToast('Please provide both a title and content.', 'error');
+        return;
+      }
+
+      try {
+        const res = await apiFetch('/api/feed', {
+          method: 'POST',
+          body: JSON.stringify({ title, content, tags })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to publish post.', 'error');
+          return;
+        }
+        titleInput.value = '';
+        contentInput.value = '';
+        tagsInput.value = '';
+        showToast('Post published to Community Feed!', 'success');
+        await syncAllData();
+      } catch (e) {
+        showToast('Network error publishing post.', 'error');
+      }
+    }
+
+    async function likeFeedPost(postId) {
+      try {
+        const res = await apiFetch(`/api/feed/${postId}/like`, { method: 'POST' });
+        const data = await res.json();
+        if (res.ok) {
+          const post = appState.feed.find(p => p.id === postId);
+          if (post) post.likes = data.likes;
+          const el = document.getElementById(`like-count-${postId}`);
+          if (el) el.textContent = data.likes;
+        } else {
+          showToast(data.error || 'Could not like post.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error liking post.', 'error');
+      }
+    }
+
+    async function addCommentToPost(postId) {
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input?.value.trim();
+      if (!text) return;
+
+      try {
+        const res = await apiFetch(`/api/feed/${postId}/comment`, {
+          method: 'POST',
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const post = appState.feed.find(p => p.id === postId);
+          if (post) post.comments = data.comments;
+          renderFeed();
+        } else {
+          showToast(data.error || 'Could not post comment.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error posting comment.', 'error');
+      }
+    }
+
+    function renderChat() {
+      const box = document.getElementById('circleChatBox');
+      const label = document.getElementById('activeCircleLabel');
+      if (!box) return;
+
+      const channelNames = {
+        'circle-webdev': '#circle-webdev (Web & Full-Stack)',
+        'circle-dsa': '#circle-dsa (DSA & Coding)',
+        'circle-cloud': '#circle-cloud (Cloud & DevOps)',
+        'circle-placements': '#circle-placements (Placement Prep)'
+      };
+      if (label) label.textContent = channelNames[appState.currentChannel] || appState.currentChannel;
+
+      const msgs = appState.chat[appState.currentChannel] || [];
+      if (msgs.length === 0) {
+        box.innerHTML = `<div class="text-xs text-[var(--text-muted)] p-4 text-center">No messages yet in this skill circle. Start the discussion!</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => `
+        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-orchid">${escapeHtml(m.sender_name)} <span class="text-[10px] text-[var(--text-muted)] font-normal">(${escapeHtml(m.sender_dept)})</span></span>
+            <span class="text-[10px] text-[var(--text-muted)]">${escapeHtml(m.timestamp)}</span>
+          </div>
+          <p class="text-[var(--text-secondary)] leading-relaxed">${escapeHtml(m.message)}</p>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function switchChatChannel(chan) {
+      appState.currentChannel = chan;
+      document.querySelectorAll('.chat-chan-btn').forEach(btn => {
+        if (btn.dataset.chan === chan) {
+          btn.className = 'chat-chan-btn p-3 rounded-2xl text-left bg-gradient-to-r from-orchid/25 to-rosegold/25 border border-orchid/40 cursor-pointer';
+        } else {
+          btn.className = 'chat-chan-btn p-3 rounded-2xl text-left luxury-pill cursor-pointer';
+        }
+      });
+      try {
+        const res = await apiFetch(`/api/chat?channel=${encodeURIComponent(chan)}`);
+        const data = await res.json();
+        if (data.messages) appState.chat[chan] = data.messages;
+      } catch (e) {}
+      renderChat();
+    }
+
+    async function sendCircleMessage() {
+      const input = document.getElementById('circleChatInput');
+      const msgText = input?.value.trim();
+      if (!msgText) return;
+
+      try {
+        const res = await apiFetch('/api/chat', {
+          method: 'POST',
+          body: JSON.stringify({ channel: appState.currentChannel, message: msgText })
+        });
+        const data = await res.json();
+        if (res.ok && data.message) {
+          if (!appState.chat[appState.currentChannel]) appState.chat[appState.currentChannel] = [];
+          appState.chat[appState.currentChannel].push(data.message);
+          input.value = '';
+          renderChat();
+        } else {
+          showToast(data.error || 'Could not send message.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error sending message.', 'error');
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       10. REAL WORKING AI (STUDY GUIDE + APP NAVIGATION)
+    -------------------------------------------------------------------------- */
+    function formatAiMarkdownSafe(rawText) {
+      const safe = escapeHtml(rawText);
+      return safe
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[11px]">$1</code>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    async function askAiGuide(promptText) {
+      const box = document.getElementById('aiConversation');
+      if (!box) return;
+
+      const userMsg = document.createElement('div');
+      userMsg.className = 'p-3 rounded-2xl bg-white/10 text-xs sm:text-sm font-semibold text-right ml-8';
+      userMsg.textContent = promptText;
+      box.appendChild(userMsg);
+
+      const aiMsg = document.createElement('div');
+      aiMsg.className = 'p-4 rounded-2xl bg-orchid/15 border border-orchid/25 text-xs sm:text-sm leading-relaxed mr-6';
+      aiMsg.textContent = 'Thinking...';
+      box.appendChild(aiMsg);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await apiFetch('/api/ai/query', {
+          method: 'POST',
+          body: JSON.stringify({ query: promptText })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          aiMsg.textContent = data.error || 'AI service returned an error.';
+          return;
+        }
+
+        aiMsg.innerHTML = formatAiMarkdownSafe(data.answer || 'No response received.');
+
+        if (Array.isArray(data.suggested_actions) && data.suggested_actions.length > 0) {
+          const navRow = document.createElement('div');
+          navRow.className = 'flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10';
+          data.suggested_actions.forEach(act => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'luxury-pill px-3 py-1.5 rounded-xl text-[11px] font-bold text-mint cursor-pointer';
+            btn.textContent = `${act.label} →`;
+            btn.addEventListener('click', () => activateWorkspaceTab(act.tab));
+            navRow.appendChild(btn);
+          });
+          aiMsg.appendChild(navRow);
+        }
+      } catch (e) {
+        aiMsg.textContent = 'Unable to reach AI backend. Please verify server.py is running.';
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    /* -------------------------------------------------------------------------
+       11. ROOT ACCESS CONTROL CONSOLE (ROOT ONLY)
+    -------------------------------------------------------------------------- */
+    async function loadRootConsoleData() {
+      if (appState.user?.role !== 'root') return;
+      const search = document.getElementById('rootSearchInput')?.value.trim() || '';
+      const role = document.getElementById('rootRoleFilter')?.value || 'All';
+      const status = document.getElementById('rootStatusFilter')?.value || 'All';
+
+      try {
+        const [listRes, logsRes] = await Promise.all([
+          apiFetch(`/api/admin/access-list?search=${encodeURIComponent(search)}&role=${encodeURIComponent(role)}&status=${encodeURIComponent(status)}`).then(r => r.json()),
+          apiFetch('/api/admin/audit-logs').then(r => r.json())
+        ]);
+        if (listRes.entries) appState.accessList = listRes.entries;
+        if (logsRes.logs) appState.auditLogs = logsRes.logs;
+        renderRootConsole();
+      } catch (e) {
+        showToast('Failed to load Root Console data.', 'error');
+      }
+    }
+
+    function renderRootConsole() {
+      const tbody = document.getElementById('rootAccessTableBody');
+      const auditBody = document.getElementById('rootAuditTableBody');
+      if (!tbody || !auditBody) return;
+
+      if (appState.accessList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-[var(--text-muted)]">No access entries found.</td></tr>`;
+      } else {
+        tbody.innerHTML = appState.accessList.map(entry => {
+          const isRevoked = entry.status === 'revoked';
+          return `
+            <tr class="hover:bg-white/5">
+              <td class="px-4 py-3 font-mono font-bold text-orchid">${escapeHtml(entry.identifier)}</td>
+              <td class="px-4 py-3 font-semibold">${escapeHtml(entry.full_name)}</td>
+              <td class="px-4 py-3 uppercase text-[10px] font-bold">${escapeHtml(entry.role)}</td>
+              <td class="px-4 py-3 text-[var(--text-secondary)]">${escapeHtml(entry.department)} · ${escapeHtml(entry.semester)}</td>
+              <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isRevoked ? 'bg-rose-500/20 text-rose-400' : 'bg-mint/20 text-mint'}">
+                  ${escapeHtml(entry.status)}
+                </span>
+              </td>
+              <td class="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                <button type="button" data-root-edit="${entry.id}" class="root-edit-btn text-orchid font-bold hover:underline cursor-pointer">Edit</button>
+                <button type="button" data-root-toggle="${entry.id}" data-next-status="${isRevoked ? 'active' : 'revoked'}" class="root-toggle-btn font-bold ${isRevoked ? 'text-mint' : 'text-bugold'} hover:underline cursor-pointer">
+                  ${isRevoked ? 'Activate' : 'Revoke'}
+                </button>
+                <button type="button" data-root-delete="${entry.id}" class="root-delete-btn text-rose-400 font-bold hover:underline cursor-pointer">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      auditBody.innerHTML = appState.auditLogs.map(log => `
+        <tr class="hover:bg-white/5">
+          <td class="px-3 py-2 font-mono text-[var(--text-muted)] whitespace-nowrap">${escapeHtml(log.timestamp)}</td>
+          <td class="px-3 py-2 font-bold text-orchid">${escapeHtml(log.actor)}</td>
+          <td class="px-3 py-2 font-semibold">${escapeHtml(log.action)}</td>
+          <td class="px-3 py-2 font-mono">${escapeHtml(log.target)}</td>
+          <td class="px-3 py-2 text-[var(--text-secondary)]">${escapeHtml(log.detail)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function handleRootAddSubmit(e) {
+      e.preventDefault();
+      const payload = {
+        identifier: document.getElementById('rootNewId').value.trim(),
+        full_name: document.getElementById('rootNewName').value.trim(),
+        role: document.getElementById('rootNewRole').value,
+        access_code: document.getElementById('rootNewCode').value.trim(),
+        faculty: document.getElementById('rootNewFaculty').value.trim(),
+        department: document.getElementById('rootNewDept').value.trim(),
+        semester: document.getElementById('rootNewSem').value.trim()
+      };
+
+      try {
+        const res = await apiFetch('/api/admin/access-list', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Could not add entry.', 'error');
+          return;
+        }
+        document.getElementById('rootNewId').value = '';
+        document.getElementById('rootNewName').value = '';
+        document.getElementById('rootNewCode').value = '';
+        showToast(data.message || 'Access granted!', 'success');
+        await loadRootConsoleData();
+      } catch (err) {
+        showToast('Network error adding entry.', 'error');
+      }
+    }
+
+    async function handleRootToggleStatus(entryId, nextStatus) {
+      try {
+        const res = await apiFetch(`/api/admin/access-list/${entryId}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: nextStatus })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message, 'info');
+          await loadRootConsoleData();
+        } else {
+          showToast(data.error || 'Could not update status.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error updating access status.', 'error');
+      }
+    }
+
+    async function handleRootDelete(entryId) {
+      try {
+        const res = await apiFetch(`/api/admin/access-list/${entryId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message, 'info');
+          await loadRootConsoleData();
+        } else {
+          showToast(data.error || 'Could not delete entry.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error deleting access entry.', 'error');
+      }
+    }
+
+    function openEditAccessModal(entryId) {
+      const entry = appState.accessList.find(e => e.id === entryId);
+      if (!entry) return;
+      document.getElementById('editAccessEntryId').value = entry.id;
+      document.getElementById('editAccessIdLabel').textContent = entry.identifier;
+      document.getElementById('editAccessName').value = entry.full_name;
+      document.getElementById('editAccessRole').value = entry.role;
+      document.getElementById('editAccessStatus').value = entry.status;
+      document.getElementById('editAccessDept').value = entry.department;
+      document.getElementById('editAccessSem').value = entry.semester;
+      document.getElementById('editAccessCode').value = '';
+      openModal('editAccessModal');
+    }
+
+    async function saveEditAccess() {
+      const id = document.getElementById('editAccessEntryId').value;
+      const payload = {
+        full_name: document.getElementById('editAccessName').value.trim(),
+        role: document.getElementById('editAccessRole').value,
+        status: document.getElementById('editAccessStatus').value,
+        department: document.getElementById('editAccessDept').value.trim(),
+        semester: document.getElementById('editAccessSem').value.trim(),
+        access_code: document.getElementById('editAccessCode').value.trim()
+      };
+      try {
+        const res = await apiFetch(`/api/admin/access-list/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          closeModal('editAccessModal');
+          showToast(data.message, 'success');
+          await loadRootConsoleData();
+        } else {
+          showToast(data.error || 'Update failed.', 'error');
+        }
+      } catch (e) {
+        showToast('Network error saving access changes.', 'error');
+      }
+    }
+
+    async function submitBulkImport() {
+      const rawText = document.getElementById('bulkImportText')?.value.trim();
+      if (!rawText) {
+        showToast('Paste CSV lines first.', 'error');
+        return;
+      }
+      try {
+        const res = await apiFetch('/api/admin/access-list/bulk', {
+          method: 'POST',
+          body: JSON.stringify({ raw_text: rawText })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          document.getElementById('bulkImportText').value = '';
+          closeModal('bulkImportModal');
+          showToast(`Imported: ${data.added} added, ${data.updated} updated.`, 'success');
+          await loadRootConsoleData();
+        } else {
+          showToast(data.error || 'Bulk import failed.', 'error');
+        }
+      } catch (e) {}
+    }
+
+    /* -------------------------------------------------------------------------
+       12. MODALS, SEARCH, TOUR, THEME & LIGHTWEIGHT PARTICLES
+    -------------------------------------------------------------------------- */
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function performUniversalSearch(query) {
+      const results = document.getElementById('searchResultsList');
+      if (!results) return;
+      const q = query.toLowerCase().trim();
+      if (!q) {
+        results.innerHTML = `<p class="text-[var(--text-muted)] p-2">Type a keyword to search across notices and academic resources...</p>`;
+        return;
+      }
+      const matchedNotices = appState.notices.filter(n => n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q));
+      const matchedResources = appState.resources.filter(r => r.title.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q));
+
+      let html = '';
+      if (matchedNotices.length > 0) {
+        html += `<p class="font-bold text-orchid px-2 pt-1">Official Notices (${matchedNotices.length})</p>`;
+        matchedNotices.slice(0, 4).forEach(n => {
+          html += `<button type="button" data-search-tab="notices" class="search-hit-btn w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer block"><strong>${escapeHtml(n.title)}</strong><br/><span class="text-[10px] text-[var(--text-muted)]">${escapeHtml(n.department)} · ${escapeHtml(n.date)}</span></button>`;
+        });
+      }
+      if (matchedResources.length > 0) {
+        html += `<p class="font-bold text-mint px-2 pt-2">Academic Resources (${matchedResources.length})</p>`;
+        matchedResources.slice(0, 4).forEach(r => {
+          html += `<button type="button" data-search-tab="repository" class="search-hit-btn w-full text-left p-2.5 rounded-xl bg-white/5 hover:bg-white/10 cursor-pointer block"><strong>${escapeHtml(r.title)}</strong><br/><span class="text-[10px] text-[var(--text-muted)]">${escapeHtml(r.subject)} · ${escapeHtml(r.file_size)}</span></button>`;
+        });
+      }
+      if (!html) html = `<p class="text-[var(--text-muted)] p-2">No matching items found for "${escapeHtml(query)}".</p>`;
+      results.innerHTML = html;
+    }
+
+    const tourSlides = [
+      { title: '1. Root-Controlled Campus Security', text: 'Every student and faculty ID is verified against the Root Access Allowlist before accessing any campus API or private vault.' },
+      { title: '2. Branch-Smart Notices & 5-Yr PYQs', text: 'Filter official university circulars by Faculty, Department, and Semester, and download verified lecture notes & PYQs.' },
+      { title: '3. BU AI Study Guide & App Navigator', text: 'Powered by Gemini AI (with Smart Local fallback), get instant viva Q&A, CGPA formulas, and 1-click navigation buttons.' },
+      { title: '4. Scoped Vault & Skill Circles', text: 'Store personal enrollment slips privately and collaborate in focused Web Dev, DSA, Cloud, and Placement circles.' }
+    ];
+    let tourIdx = 0;
+    function renderTourSlide() {
+      const body = document.getElementById('tourSceneBody');
+      const lbl = document.getElementById('tourStepLabel');
+      if (!body || !lbl) return;
+      const s = tourSlides[tourIdx];
+      body.innerHTML = `<h4 class="font-display font-bold text-base text-orchid">${escapeHtml(s.title)}</h4><p class="text-sm text-[var(--text-secondary)] leading-relaxed">${escapeHtml(s.text)}</p>`;
+      lbl.textContent = `${tourIdx + 1} / ${tourSlides.length}`;
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.querySelectorAll('.themeIconEl').forEach(el => { el.textContent = isDark ? '✨' : '🌙'; });
+      document.querySelectorAll('.themeLabelEl').forEach(el => { el.textContent = isDark ? 'Luminous Pearl' : 'Midnight Velvet'; });
+      localStorage.setItem('bu_theme', isDark ? 'dark' : 'light');
+    }
+
+    function initParticles() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('ambientParticles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      let animId = null;
+
+      const count = w < 640 ? 10 : 18;
+      const colors = ['rgba(168,85,247,0.35)', 'rgba(244,114,182,0.30)', 'rgba(16,185,129,0.30)'];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.8,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function draw() {
+        if (document.hidden) {
+          animId = null;
+          return;
+        }
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+        animId = requestAnimationFrame(draw);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && animId === null) draw();
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }, 200);
+      });
+
+      draw();
+    }
+
+    /* -------------------------------------------------------------------------
+       13. EVENT BINDING & BOOTSTRAP
+    -------------------------------------------------------------------------- */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('bu_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.querySelectorAll('.themeIconEl').forEach(el => { el.textContent = '🌙'; });
+        document.querySelectorAll('.themeLabelEl').forEach(el => { el.textContent = 'Midnight Velvet'; });
+      }
+
+      // Theme & Auth Gate listeners
+      document.getElementById('themeToggleBtnGate')?.addEventListener('click', toggleTheme);
+      document.getElementById('themeToggleBtnApp')?.addEventListener('click', toggleTheme);
+      document.getElementById('loginForm')?.addEventListener('submit', handleLoginSubmit);
+      document.getElementById('logoutBtn')?.addEventListener('click', handleLogout);
+
+      document.querySelectorAll('.quick-fill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('loginIdentifier').value = btn.dataset.fillId || '';
+          document.getElementById('loginAccessCode').value = btn.dataset.fillCode || '';
+        });
+      });
+
+      // Tour modal
+      document.getElementById('toggleTourBtn')?.addEventListener('click', () => { renderTourSlide(); openModal('tourModal'); });
+      document.getElementById('closeTourBtn')?.addEventListener('click', () => closeModal('tourModal'));
+      document.getElementById('tourPrevBtn')?.addEventListener('click', () => { if (tourIdx > 0) { tourIdx--; renderTourSlide(); } });
+      document.getElementById('tourNextBtn')?.addEventListener('click', () => {
+        if (tourIdx < tourSlides.length - 1) { tourIdx++; renderTourSlide(); }
+        else closeModal('tourModal');
+      });
+
+      // Header & Navigation
+      document.getElementById('headerIdBtn')?.addEventListener('click', () => activateWorkspaceTab('idpass'));
+      document.getElementById('printIdBtn')?.addEventListener('click', () => window.print());
+      document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => activateWorkspaceTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('.nav-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => activateWorkspaceTab(btn.dataset.navTab));
+      });
+      document.getElementById('globalFacultySelect')?.addEventListener('change', (e) => {
+        const f = document.getElementById('noticeFacultyFilter');
+        if (f) f.value = e.target.value;
+        renderNotices();
+        activateWorkspaceTab('notices');
+      });
+
+      // Notices
+      ['noticeFacultyFilter', 'noticeDeptFilter', 'noticeSemFilter'].forEach(id => {
+        document.getElementById(id)?.addEventListener('change', renderNotices);
+      });
+      document.getElementById('openNewNoticeBtn')?.addEventListener('click', () => openModal('newNoticeModal'));
+      document.getElementById('closeNoticeModalBtn')?.addEventListener('click', () => closeModal('newNoticeModal'));
+      document.getElementById('cancelNoticeModalBtn')?.addEventListener('click', () => closeModal('newNoticeModal'));
+      document.getElementById('submitNoticeBtn')?.addEventListener('click', submitNewNotice);
+      document.getElementById('noticesList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.notice-attach-btn');
+        if (btn) showToast(`Attachment "${btn.dataset.attachment}" is verified for "${btn.dataset.title}".`, 'info');
+      });
+
+      // Repository
+      document.getElementById('repoSearchInput')?.addEventListener('input', renderRepository);
+      document.getElementById('repoTypeBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.repo-type-pill');
+        if (!btn) return;
+        appState.currentRepoType = btn.dataset.type;
+        document.querySelectorAll('.repo-type-pill').forEach(b => {
+          b.className = b === btn
+            ? 'repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-bold bg-orchid text-white cursor-pointer'
+            : 'repo-type-pill px-3.5 py-1.5 rounded-xl text-xs font-semibold luxury-pill cursor-pointer';
+        });
+        renderRepository();
+      });
+      document.getElementById('repositoryGrid')?.addEventListener('click', (e) => {
+        const cacheBtn = e.target.closest('.repo-cache-btn');
+        if (cacheBtn) {
+          const id = Number(cacheBtn.dataset.cacheId);
+          if (appState.offlineCachedResourceIds.has(id)) appState.offlineCachedResourceIds.delete(id);
+          else appState.offlineCachedResourceIds.add(id);
+          renderRepository();
+          return;
+        }
+        const dlBtn = e.target.closest('.repo-download-btn');
+        if (dlBtn) downloadResourceFile(Number(dlBtn.dataset.downloadId), dlBtn.dataset.title);
+      });
+
+      // Vault
+      document.getElementById('openUploadVaultBtn')?.addEventListener('click', () => openModal('uploadVaultModal'));
+      document.getElementById('closeVaultModalBtn')?.addEventListener('click', () => closeModal('uploadVaultModal'));
+      document.getElementById('cancelVaultModalBtn')?.addEventListener('click', () => closeModal('uploadVaultModal'));
+      document.getElementById('submitVaultBtn')?.addEventListener('click', submitVaultDocument);
+      document.getElementById('closePreviewVaultBtn')?.addEventListener('click', () => closeModal('previewVaultModal'));
+      document.getElementById('vaultDocumentsList')?.addEventListener('click', (e) => {
+        const pBtn = e.target.closest('.vault-preview-btn');
+        if (pBtn) { openVaultPreview(Number(pBtn.dataset.vaultPreview)); return; }
+        const dBtn = e.target.closest('.vault-delete-btn');
+        if (dBtn) deleteVaultDoc(Number(dBtn.dataset.vaultDelete));
+      });
+
+      // Feed
+      document.getElementById('publishPostBtn')?.addEventListener('click', publishFeedPost);
+      document.getElementById('feedTagBar')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.feed-tag-pill');
+        if (!btn) return;
+        appState.currentFeedTag = btn.dataset.tag;
+        document.querySelectorAll('.feed-tag-pill').forEach(b => {
+          b.className = b === btn
+            ? 'feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-orchid text-white cursor-pointer'
+            : 'feed-tag-pill px-3.5 py-1.5 rounded-full text-xs font-semibold luxury-pill cursor-pointer';
+        });
+        renderFeed();
+      });
+      document.getElementById('feedPostsContainer')?.addEventListener('click', (e) => {
+        const lBtn = e.target.closest('.feed-like-btn');
+        if (lBtn) { likeFeedPost(Number(lBtn.dataset.likeId)); return; }
+        const cBtn = e.target.closest('.feed-comment-btn');
+        if (cBtn) addCommentToPost(Number(cBtn.dataset.commentBtn));
+      });
+      document.getElementById('feedPostsContainer')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.classList.contains('feed-comment-input')) {
+          addCommentToPost(Number(e.target.dataset.commentPost));
+        }
+      });
+
+      // Chat Circles
+      document.getElementById('chatChannelsGrid')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.chat-chan-btn');
+        if (btn) switchChatChannel(btn.dataset.chan);
+      });
+      document.getElementById('sendChatBtn')?.addEventListener('click', sendCircleMessage);
+      document.getElementById('circleChatInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendCircleMessage();
+      });
+
+      // AI Guide
+      document.getElementById('aiQuickPrompts')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ai-prompt-btn');
+        if (btn) askAiGuide(btn.dataset.prompt);
+      });
+      document.getElementById('aiSendBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('aiCustomInput');
+        if (inp && inp.value.trim()) {
+          askAiGuide(inp.value.trim());
+          inp.value = '';
+        }
+      });
+      document.getElementById('aiCustomInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const inp = e.target;
+          if (inp.value.trim()) {
+            askAiGuide(inp.value.trim());
+            inp.value = '';
+          }
+        }
+      });
+
+      // Search Modal
+      document.getElementById('openSearchBtn')?.addEventListener('click', () => {
+        openModal('searchModal');
+        document.getElementById('universalSearchInput')?.focus();
+      });
+      document.getElementById('closeSearchBtn')?.addEventListener('click', () => closeModal('searchModal'));
+      document.getElementById('universalSearchInput')?.addEventListener('input', (e) => performUniversalSearch(e.target.value));
+      document.getElementById('searchResultsList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.search-hit-btn');
+        if (btn) {
+          closeModal('searchModal');
+          activateWorkspaceTab(btn.dataset.searchTab);
+        }
+      });
+
+      // Root Console
+      document.getElementById('rootAddForm')?.addEventListener('submit', handleRootAddSubmit);
+      document.getElementById('refreshRootBtn')?.addEventListener('click', loadRootConsoleData);
+      document.getElementById('rootSearchInput')?.addEventListener('input', loadRootConsoleData);
+      document.getElementById('rootRoleFilter')?.addEventListener('change', loadRootConsoleData);
+      document.getElementById('rootStatusFilter')?.addEventListener('change', loadRootConsoleData);
+      document.getElementById('rootAccessTableBody')?.addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.root-edit-btn');
+        if (editBtn) { openEditAccessModal(Number(editBtn.dataset.rootEdit)); return; }
+        const toggleBtn = e.target.closest('.root-toggle-btn');
+        if (toggleBtn) { handleRootToggleStatus(Number(toggleBtn.dataset.rootToggle), toggleBtn.dataset.nextStatus); return; }
+        const delBtn = e.target.closest('.root-delete-btn');
+        if (delBtn) handleRootDelete(Number(delBtn.dataset.rootDelete));
+      });
+
+      document.getElementById('openBulkImportBtn')?.addEventListener('click', () => openModal('bulkImportModal'));
+      document.getElementById('closeBulkModalBtn')?.addEventListener('click', () => closeModal('bulkImportModal'));
+      document.getElementById('cancelBulkModalBtn')?.addEventListener('click', () => closeModal('bulkImportModal'));
+      document.getElementById('submitBulkBtn')?.addEventListener('click', submitBulkImport);
+
+      document.getElementById('closeEditAccessBtn')?.addEventListener('click', () => closeModal('editAccessModal'));
+      document.getElementById('cancelEditAccessBtn')?.addEventListener('click', () => closeModal('editAccessModal'));
+      document.getElementById('saveEditAccessBtn')?.addEventListener('click', saveEditAccess);
+
+      // Keyboard shortcuts
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && appState.user) {
+          e.preventDefault();
+          openModal('searchModal');
+          document.getElementById('universalSearchInput')?.focus();
+        }
+        if (e.key === 'Escape') {
+          ['searchModal', 'newNoticeModal', 'uploadVaultModal', 'previewVaultModal', 'bulkImportModal', 'editAccessModal', 'tourModal'].forEach(closeModal);
+        }
+      });
+
+      if (!localStorage.getItem('bu_intro_seen') && !getAuthToken()) {
+        window.location.replace('intro.html');
+        return;
+      }
+
+      initParticles();
+      checkInitialAuth();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BU-OneStop (Version 1.0) — Welcome | Barkatullah University, Bhopal</title>
+
+  <meta name="theme-color" content="#0B0D17" />
+  <meta name="description" content="BU-OneStop Version 1.0: Unified Student Ecosystem for Barkatullah University, Bhopal." />
+  <link rel="manifest" href="manifest.json" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            velvet: '#0B0D17',
+            orchid: '#A855F7',
+            rosegold: '#F472B6',
+            bugold: '#F59E0B',
+            mint: '#10B981',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #f8f7fc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --glass-bg: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(203, 213, 225, 0.85);
+      --glass-shadow: 0 20px 50px -18px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --pill-bg: rgba(255, 255, 255, 0.94);
+      --pill-border: rgba(203, 213, 225, 0.9);
+      --dot-color: rgba(124, 58, 237, 0.08);
+      --subtle-bg: rgba(15, 23, 42, 0.04);
+      --subtle-border: rgba(15, 23, 42, 0.10);
+      --aurora-1: rgba(168, 85, 247, 0.12);
+      --aurora-2: rgba(244, 114, 182, 0.10);
+      --aurora-3: rgba(16, 185, 129, 0.10);
+    }
+
+    html.dark {
+      --bg-canvas: #070811;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --glass-bg: rgba(17, 22, 42, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --pill-bg: rgba(24, 30, 56, 0.86);
+      --pill-border: rgba(255, 255, 255, 0.14);
+      --dot-color: rgba(192, 132, 252, 0.07);
+      --subtle-bg: rgba(255, 255, 255, 0.04);
+      --subtle-border: rgba(255, 255, 255, 0.11);
+      --aurora-1: rgba(168, 85, 247, 0.14);
+      --aurora-2: rgba(244, 114, 182, 0.11);
+      --aurora-3: rgba(16, 185, 129, 0.10);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .aurora-layer {
+      background:
+        radial-gradient(circle at 15% 18%, var(--aurora-1), transparent 45%),
+        radial-gradient(circle at 86% 24%, var(--aurora-2), transparent 44%),
+        radial-gradient(circle at 50% 88%, var(--aurora-3), transparent 48%);
+    }
+
+    .luxury-grid {
+      background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+      background-size: 28px 28px;
+    }
+
+    .luxury-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .luxury-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .luxury-pill:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .brand-gradient-text {
+      background: linear-gradient(115deg, #F59E0B 0%, #EC4899 40%, #8B5CF6 75%, #10B981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bu-btn-primary {
+      background: linear-gradient(135deg, #7C3AED 0%, #DB2777 50%, #059669 100%);
+      box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.4);
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .bu-btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Calm, gentle fade transitions for presentation */
+    .scene-fade {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+    .scene-fade.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-orchid/30 selection:text-orchid">
+
+  <!-- Calm Ambient Backdrop -->
+  <div class="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+    <div class="absolute inset-0 aurora-layer"></div>
+    <div class="absolute inset-0 luxury-grid opacity-65"></div>
+  </div>
+
+  <section id="introRoot" class="relative z-10 min-h-screen flex flex-col justify-between transition-opacity duration-300">
+    <!-- Header -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-8 pt-5 pb-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-bugold via-rosegold to-orchid p-[1.5px]">
+          <div class="w-full h-full rounded-[14px] bg-velvet flex items-center justify-center font-display font-extrabold text-sm text-white">
+            BU
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight">BU-OneStop</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-bugold/15 text-bugold border border-bugold/30 uppercase tracking-wider">Version 1.0</span>
+          </div>
+          <p class="text-[11px] text-[var(--text-muted)] font-medium">Barkatullah University · Bhopal Student Ecosystem</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="themeToggleBtn" type="button" class="luxury-pill px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+          <span id="themeIconEl">✨</span>
+          <span id="themeLabelEl" class="hidden sm:inline ml-1">Luminous Pearl</span>
+        </button>
+        <button id="skipIntroBtn" type="button" class="luxury-pill inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold cursor-pointer border-orchid/40">
+          <span>Skip / Continue</span>
+          <span class="text-orchid">&rarr;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Presentation Stage -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-8 py-4">
+      <div class="w-full max-w-5xl">
+        <div class="luxury-glass rounded-[2rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-orchid/15 text-orchid border border-orchid/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-mint"></span>
+              <span id="sceneBadgeText">01 / 07 · UNIVERSITY OVERTURE</span>
+            </div>
+            <button id="playPauseBtn" type="button" class="luxury-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-[var(--text-secondary)] cursor-pointer">
+              <span id="playPauseIcon">❚❚</span>
+              <span id="playPauseLabel">Auto-Play</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-h-[300px] sm:min-h-[330px]">
+            <div class="lg:col-span-5 flex items-center justify-center">
+              <div id="sceneIllustrationSlot" class="scene-fade w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-[var(--subtle-bg)] border border-[var(--subtle-border)] flex items-center justify-center p-8"></div>
+            </div>
+            <div id="sceneNarrativeSlot" class="scene-fade lg:col-span-7 flex flex-col justify-center text-center lg:text-left"></div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[var(--subtle-border)]">
+            <div class="grid grid-cols-7 gap-2" id="sceneProgressSegments"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <footer class="w-full max-w-5xl mx-auto px-4 sm:px-8 pb-6 pt-2 flex items-center justify-between gap-4">
+      <button id="prevSceneBtn" type="button" class="luxury-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-35 disabled:pointer-events-none">
+        <span>&larr;</span><span>Previous</span>
+      </button>
+      <div id="sceneDots" class="flex items-center gap-2" aria-label="Story Scenes"></div>
+      <button id="nextSceneBtn" type="button" class="luxury-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer border-orchid/40">
+        <span id="nextSceneLabel">Next</span><span>&rarr;</span>
+      </button>
+    </footer>
+  </section>
+
+  <script>
+    'use strict';
+
+    // Calm, minimal line icons suitable for a formal college presentation
+    const sceneIllustrations = [
+      // 1. University Overture
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-bugold">
+        <path d="M32 10L8 22l24 12 24-12-24-12z"/>
+        <path d="M16 27v14c0 5 7 9 16 9s16-4 16-9V27"/>
+        <path d="M56 22v16"/>
+      </svg>`,
+      // 2. Branch-Smart Notices
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-mint">
+        <path d="M18 24v16"/>
+        <path d="M18 26l26-10v32L18 38"/>
+        <path d="M24 41l4 13h6l-3-11"/>
+        <circle cx="50" cy="18" r="4"/>
+      </svg>`,
+      // 3. Academic Vault
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-orchid">
+        <path d="M12 14h16a6 6 0 0 1 6 6v32a4 4 0 0 0-4-4H12V14z"/>
+        <path d="M52 14H36a6 6 0 0 0-6 6v32a4 4 0 0 1 4-4h18V14z"/>
+      </svg>`,
+      // 4. Scoped Student Vault
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-mint">
+        <rect x="14" y="28" width="36" height="24" rx="5"/>
+        <path d="M22 28v-7a10 10 0 0 1 20 0v7"/>
+        <circle cx="32" cy="40" r="3"/>
+      </svg>`,
+      // 5. Skill Circles
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-rosegold">
+        <circle cx="32" cy="20" r="7"/>
+        <circle cx="16" cy="42" r="6"/>
+        <circle cx="48" cy="42" r="6"/>
+        <path d="M27 25l-7 12M37 25l7 12M22 42h20"/>
+      </svg>`,
+      // 6. BU AI Guide
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-orchid">
+        <rect x="14" y="16" width="36" height="28" rx="8"/>
+        <path d="M24 44l-4 8 10-8"/>
+        <path d="M25 28h14M25 34h9"/>
+      </svg>`,
+      // 7. Innovation Showcase Finale
+      `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full text-bugold">
+        <path d="M32 10l5 13 14 1-11 9 3 14-11-8-11 8 3-14-11-9 14-1 5-13z"/>
+      </svg>`
+    ];
+
+    const storyScenes = [
+      {
+        badge: '01 / 07 · UNIVERSITY OVERTURE',
+        eyebrow: 'BARKATULLAH UNIVERSITY · BHOPAL (EST. 1970)',
+        headline: 'One University. Zero Clutter. Infinite Possibilities.',
+        subcopy: 'Welcome to BU-OneStop Version 1.0 — engineered for every verified scholar and faculty across Barkatullah University Bhopal.',
+        tags: ['All Teaching Departments', 'UIT Bhopal', 'Root-Verified Access'],
+        isFinale: false
+      },
+      {
+        badge: '02 / 07 · BRANCH-SMART NOTICES',
+        eyebrow: 'FACULTY & T&P UPDATES',
+        headline: 'Official Circulars Filtered Specifically by Branch & Semester',
+        subcopy: 'Eliminate WhatsApp noise. Receive examination timetables, lab schedules, and T&P announcements tailored to your department.',
+        tags: ['Verified Circulars', 'Faculty Scoped', 'Exam Timetables'],
+        isFinale: false
+      },
+      {
+        badge: '03 / 07 · ACADEMIC VAULT',
+        eyebrow: 'NOTES, SYLLABUS & 5-YEAR PYQS',
+        headline: 'Comprehensive Semester Vault Ready for Instant Study',
+        subcopy: 'Master your subjects with verified lecture notes, 5-year previous question papers, and lab manuals.',
+        tags: ['MCA · B.Tech · BCA', '5-Year PYQs', '1-Click Download'],
+        isFinale: false
+      },
+      {
+        badge: '04 / 07 · SCOPED STUDENT VAULT',
+        eyebrow: 'ZERO-BYPASS PRIVACY',
+        headline: 'Private Digital Vault for Academic Records & Resumes',
+        subcopy: 'Store fee slips, enrollment verification, pitch decks, and grade cards strictly scoped to your authenticated university ID.',
+        tags: ['Strict Auth Scope', 'Instant Preview', 'Audit Protected'],
+        isFinale: false
+      },
+      {
+        badge: '05 / 07 · SKILL CIRCLES',
+        eyebrow: 'CONNECT ONLINE',
+        headline: 'Peer Skill Circles for Collaborative Engineering & Prep',
+        subcopy: 'Join focused rooms in Web Development, DSA, Cloud & DevOps, or Placement Prep to share solutions and build together.',
+        tags: ['Spam-Free', 'Stack Matching', 'Peer Mentorship'],
+        isFinale: false
+      },
+      {
+        badge: '06 / 07 · BU AI STUDY & NAVIGATOR',
+        eyebrow: 'INTELLIGENT CAMPUS GUIDE',
+        headline: 'Instant Guidance on Syllabus, Viva Q&A & App Navigation',
+        subcopy: 'Ask anything about Barkatullah University exam regulations, CGPA formulas, or jump directly to any feature in one click.',
+        tags: ['Study Guide', '1-Click Navigation', 'Viva Preparation'],
+        isFinale: false
+      },
+      {
+        badge: '07 / 07 · UIT INNOVATION SHOWCASE · 10 DEC 2026',
+        eyebrow: 'SELF-RELIANT STUDENT CULTURE',
+        headline: 'Built for Every Student Who Dares to Innovate',
+        subcopy: 'Designed to cultivate an industry-caliber engineering mindset and an autonomous student community across Barkatullah University.',
+        tags: ['Connect Online', 'Work Offline', 'Grow Together'],
+        isFinale: true
+      }
+    ];
+
+    let currentSceneIdx = 0;
+    let isAutoPlaying = true;
+    let sceneTimer = null;
+    let progressInterval = null;
+    const SCENE_DURATION_MS = 5000;
+
+    function initChrome() {
+      const segs = document.getElementById('sceneProgressSegments');
+      const dots = document.getElementById('sceneDots');
+      segs.innerHTML = storyScenes.map((_, i) => `
+        <button type="button" data-scene="${i}" aria-label="Scene ${i + 1}" class="scene-jump h-1.5 rounded-full bg-[var(--subtle-border)] overflow-hidden cursor-pointer">
+          <div id="segFill-${i}" class="h-full w-0 bg-gradient-to-r from-bugold via-rosegold to-mint transition-all duration-150"></div>
+        </button>
+      `).join('');
+      dots.innerHTML = storyScenes.map((_, i) => `
+        <button type="button" data-scene="${i}" id="dotBtn-${i}" aria-label="Scene ${i + 1}" class="scene-jump h-2 w-2 rounded-full bg-orchid/30 transition-all duration-300 cursor-pointer"></button>
+      `).join('');
+    }
+
+    function renderScene(idx) {
+      currentSceneIdx = idx;
+      const scene = storyScenes[idx];
+      document.getElementById('sceneBadgeText').textContent = scene.badge;
+
+      const illSlot = document.getElementById('sceneIllustrationSlot');
+      const narSlot = document.getElementById('sceneNarrativeSlot');
+      illSlot.classList.remove('is-visible');
+      narSlot.classList.remove('is-visible');
+
+      illSlot.innerHTML = sceneIllustrations[idx];
+
+      if (!scene.isFinale) {
+        narSlot.innerHTML = `
+          <p class="font-display font-bold text-xs tracking-wider uppercase text-bugold mb-2.5">${scene.eyebrow}</p>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-[1.18] tracking-tight mb-3.5">${scene.headline}</h1>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-xl mx-auto lg:mx-0 mb-5">${scene.subcopy}</p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            ${scene.tags.map(t => `<span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--subtle-bg)] border border-[var(--subtle-border)] text-[var(--text-secondary)]">${t}</span>`).join('')}
+          </div>
+        `;
+      } else {
+        narSlot.innerHTML = `
+          <p class="font-display font-bold text-xs tracking-wider uppercase text-mint mb-2">${scene.eyebrow}</p>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-[1.18] tracking-tight mb-3.5">${scene.headline}</h1>
+          <div class="rounded-2xl bg-[var(--subtle-bg)] border border-[var(--subtle-border)] p-4 mb-5 text-left">
+            <p class="font-display font-bold text-xs uppercase tracking-widest text-rosegold mb-1">10 December 2026 · UIT Showcase</p>
+            <p class="text-sm leading-relaxed text-[var(--text-primary)]">
+              “<strong class="text-bugold">BU-OneStop</strong> unifies verified notices, 5-year PYQs, a private student vault, skill circles, and AI study guidance in one zero-clutter portal.”
+            </p>
+          </div>
+          <div class="flex justify-center lg:justify-start">
+            <button id="finaleEnterBtn" type="button" class="bu-btn-primary px-7 py-3 rounded-full font-display font-bold text-sm sm:text-base text-white cursor-pointer inline-flex items-center gap-2">
+              <span>Enter BU-OneStop Portal</span><span>&rarr;</span>
+            </button>
+          </div>
+        `;
+        document.getElementById('finaleEnterBtn')?.addEventListener('click', goToPortal);
+      }
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          illSlot.classList.add('is-visible');
+          narSlot.classList.add('is-visible');
+        });
+      });
+
+      document.getElementById('prevSceneBtn').disabled = idx === 0;
+      document.getElementById('nextSceneLabel').textContent = idx === storyScenes.length - 1 ? 'Continue to Sign In' : 'Next';
+
+      storyScenes.forEach((_, i) => {
+        const dot = document.getElementById(`dotBtn-${i}`);
+        const seg = document.getElementById(`segFill-${i}`);
+        if (dot) {
+          dot.className = i === idx
+            ? 'scene-jump h-2 w-7 rounded-full bg-gradient-to-r from-bugold via-rosegold to-mint transition-all duration-300 cursor-pointer'
+            : 'scene-jump h-2 w-2 rounded-full bg-orchid/30 hover:bg-orchid/60 transition-all duration-300 cursor-pointer';
+        }
+        if (seg) seg.style.width = i < idx ? '100%' : '0%';
+      });
+
+      restartTimer();
+    }
+
+    function restartTimer() {
+      clearInterval(progressInterval);
+      clearTimeout(sceneTimer);
+      const seg = document.getElementById(`segFill-${currentSceneIdx}`);
+      if (!isAutoPlaying || document.hidden) {
+        if (seg && !isAutoPlaying) seg.style.width = '100%';
+        return;
+      }
+      let progress = 0;
+      const step = 100;
+      progressInterval = setInterval(() => {
+        if (document.hidden) return;
+        progress += (step / SCENE_DURATION_MS) * 100;
+        if (seg) seg.style.width = `${Math.min(progress, 100)}%`;
+      }, step);
+
+      sceneTimer = setTimeout(() => {
+        if (currentSceneIdx < storyScenes.length - 1) renderScene(currentSceneIdx + 1);
+        else isAutoPlaying = false;
+      }, SCENE_DURATION_MS);
+    }
+
+    function goToPortal() {
+      clearInterval(progressInterval);
+      clearTimeout(sceneTimer);
+      localStorage.setItem('bu_intro_seen', '1');
+      const root = document.getElementById('introRoot');
+      root.style.opacity = '0';
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 220);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIconEl').textContent = isDark ? '✨' : '🌙';
+      document.getElementById('themeLabelEl').textContent = isDark ? 'Luminous Pearl' : 'Midnight Velvet';
+      localStorage.setItem('bu_theme', isDark ? 'dark' : 'light');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('bu_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('themeIconEl').textContent = '🌙';
+        document.getElementById('themeLabelEl').textContent = 'Midnight Velvet';
+      }
+
+      initChrome();
+      renderScene(0);
+
+      document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+      document.getElementById('skipIntroBtn')?.addEventListener('click', goToPortal);
+      document.getElementById('prevSceneBtn')?.addEventListener('click', () => {
+        if (currentSceneIdx > 0) renderScene(currentSceneIdx - 1);
+      });
+      document.getElementById('nextSceneBtn')?.addEventListener('click', () => {
+        if (currentSceneIdx < storyScenes.length - 1) renderScene(currentSceneIdx + 1);
+        else goToPortal();
+      });
+      document.getElementById('playPauseBtn')?.addEventListener('click', () => {
+        isAutoPlaying = !isAutoPlaying;
+        document.getElementById('playPauseIcon').textContent = isAutoPlaying ? '❚❚' : '▶';
+        document.getElementById('playPauseLabel').textContent = isAutoPlaying ? 'Auto-Play' : 'Paused';
+        restartTimer();
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.scene-jump');
+        if (btn) renderScene(Number(btn.dataset.scene));
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isAutoPlaying) restartTimer();
+      });
+    });
+  </script>
+</body>
+</html>

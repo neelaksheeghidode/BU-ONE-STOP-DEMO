@@ -1,0 +1,14 @@
+# SQLite databases
+*.db
+*.sqlite*
+
+# Python cache & bytecode
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+
+# Editor swap files
+*.swp
+
