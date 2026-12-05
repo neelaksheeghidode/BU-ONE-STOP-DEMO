@@ -1,0 +1,30 @@
+name: BU-OneStop Demo CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Python syntax and JSON validity
+        run: |
+          python -m py_compile server.py
+          python -c "import json; json.load(open('manifest.json', encoding='utf-8'))"
+
+      - name: Ensure no swap files are tracked
+        run: |
+          if git ls-files | grep -E '\.swp$|\.swo$'; then
+            echo "Tracked swap file found!"
+            exit 1
+          fi
